@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>브랜치와 Merge | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/" aria-current="page">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">브랜치와 Merge</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/" aria-current="page">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>Git 의 브랜치는 커밋 하나를 가리키는 이름이고, 커밋하면 지금 브랜치가 새 커밋으로 따라 움직인다. 일을 브랜치로 나눠 하고, 끝나면 Merge 로 합치거나 Rebase 로 다른 브랜치 끝에 옮겨 붙인다. 한쪽만 앞서 있으면 Merge 는 브랜치를 앞으로 옮기기만 하고(Fast-forward), 양쪽이 갈라졌으면 부모가 둘인 Merge 커밋을 만든다. 같은 곳을 양쪽에서 고쳤으면 충돌이 나서, 직접 고치고 커밋해야 끝난다.</p>
+<h2 id="브랜치">브랜치</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git branch</code> · <code>git branch -a</code> · <code>git branch -vv</code></td>
+<td>로컬 · 리모트까지 · 추적 브랜치와 앞서고 뒤처진 수</td>
+</tr>
+<tr>
+<td><code>git switch -c feature</code></td>
+<td>만들고 옮긴다</td>
+</tr>
+<tr>
+<td><code>git branch feature 커밋</code></td>
+<td>그 커밋에서 만든다 (옮기지 않음)</td>
+</tr>
+<tr>
+<td><code>git branch -m 새이름</code> · <code>git branch -m 옛 새</code></td>
+<td>지금 · 다른 브랜치 이름 바꾸기</td>
+</tr>
+<tr>
+<td><code>git branch -d feature</code></td>
+<td>지우기 — Merge 되지 않았으면 거절한다</td>
+</tr>
+<tr>
+<td><code>git branch -D feature</code></td>
+<td>강제로 지우기</td>
+</tr>
+<tr>
+<td><code>git branch --merged main</code> · <code>--no-merged</code></td>
+<td><code>main</code> 에 합쳐진 · 아직 안 합쳐진 브랜치</td>
+</tr>
+<tr>
+<td><code>git branch -f feature 커밋</code></td>
+<td>브랜치를 그 커밋으로 옮긴다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="merge">Merge</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git merge feature</code></td>
+<td>지금 브랜치에 <code>feature</code> 를 합친다</td>
+</tr>
+<tr>
+<td><code>git merge --no-ff feature</code></td>
+<td>빨리 감기가 되어도 Merge 커밋을 만든다 — 묶음이 히스토리에 남는다</td>
+</tr>
+<tr>
+<td><code>git merge --ff-only feature</code></td>
+<td>빨리 감기가 될 때만</td>
+</tr>
+<tr>
+<td><code>git merge --squash feature</code> → <code>git commit</code></td>
+<td><code>feature</code> 의 변경을 커밋 하나로 합쳐 올린다 (Merge 기록은 남지 않는다)</td>
+</tr>
+<tr>
+<td><code>git merge --abort</code></td>
+<td>충돌 난 Merge 를 그만두고 전으로</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token comment"># develop 을 main 에 합치기</span>
+<span class="token function">git</span> switch main
+<span class="token function">git</span> pull
+<span class="token function">git</span> merge --no-ff develop
+<span class="token function">git</span> push
+
+<span class="token comment"># main 의 새 커밋을 내 브랜치에 받기</span>
+<span class="token function">git</span> switch feature
+<span class="token function">git</span> merge main</code></pre>
+<ul>
+<li>리모트 브랜치를 로컬 브랜치 없이 바로 올릴 수도 있다: <code>git push origin develop:main</code> 은 로컬 <code>develop</code> 을 리모트 <code>main</code> 으로 Push 한다 (빨리 감기가 될 때)</li>
+</ul>
+<h2 id="rebase">Rebase</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git rebase main</code></td>
+<td>지금 브랜치의 커밋을 <code>main</code> 끝에 하나씩 다시 붙인다</td>
+</tr>
+<tr>
+<td><code>git rebase --onto main A feature</code></td>
+<td><code>A</code> 다음부터 <code>feature</code> 까지의 커밋만 <code>main</code> 위로</td>
+</tr>
+<tr>
+<td><code>git rebase --continue</code> · <code>--skip</code> · <code>--abort</code></td>
+<td>충돌을 풀고 계속 · 이 커밋 건너뛰기 · 그만두고 전으로</td>
+</tr>
+<tr>
+<td><code>git pull --rebase</code></td>
+<td>리모트의 새 커밋 위에 내 커밋을 다시 붙인다</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Merge</th>
+<th>Rebase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>히스토리</td>
+<td>갈라지고 합쳐진 모양이 그대로 남는다</td>
+<td>한 줄로 곧게 된다</td>
+</tr>
+<tr>
+<td>커밋</td>
+<td>그대로 두고 Merge 커밋 하나를 더한다</td>
+<td>옮긴 커밋을 새로 만든다 (해시가 바뀐다)</td>
+</tr>
+<tr>
+<td>충돌</td>
+<td>한 번에 푼다</td>
+<td>커밋마다 푼다</td>
+</tr>
+<tr>
+<td>쓰는 곳</td>
+<td>함께 쓰는 브랜치 (<code>main</code> · <code>develop</code>)</td>
+<td>아직 Push 하지 않은 내 브랜치</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>이미 Push 해서 다른 사람이 받은 커밋은 Rebase 하지 않는다. 남의 히스토리와 어긋나 같은 변경이 두 번 들어간다</li>
+</ul>
+<h2 id="cherry-pick">Cherry-pick</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git cherry-pick a1b2c3d</code></td>
+<td>그 커밋의 변경만 지금 브랜치에 새 커밋으로</td>
+</tr>
+<tr>
+<td><code>git cherry-pick A..B</code></td>
+<td><code>A</code> 다음부터 <code>B</code> 까지</td>
+</tr>
+<tr>
+<td><code>git cherry-pick -x a1b2c3d</code></td>
+<td>메시지에 「cherry picked from commit …」 을 붙인다</td>
+</tr>
+<tr>
+<td><code>git cherry-pick -n a1b2c3d</code></td>
+<td>커밋하지 않고 변경만 가져온다</td>
+</tr>
+<tr>
+<td><code>git cherry-pick --continue</code> · <code>--abort</code></td>
+<td>충돌을 풀고 계속 · 그만두기</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>고친 것을 옛 판 브랜치(<code>release/1.x</code>) 에도 넣을 때 쓴다</li>
+</ul>
+<h2 id="충돌-풀기">충돌 풀기</h2>
+<pre class="language-text" data-language="text"><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+timeout = 30
+||||||| 공통 조상
+timeout = 10
+=======
+timeout = 60
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</code></pre>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>명령</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 충돌 난 파일 보기</td>
+<td><code>git status</code> (<code>both modified</code>) · <code>git diff --name-only --diff-filter=U</code></td>
+</tr>
+<tr>
+<td>2. 고치기</td>
+<td>표시(<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> ~ <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) 를 지우고 남길 내용으로 고친다</td>
+</tr>
+<tr>
+<td>한쪽 것으로 통째로</td>
+<td><code>git checkout --ours 파일</code> · <code>git checkout --theirs 파일</code></td>
+</tr>
+<tr>
+<td>도구로</td>
+<td><code>git mergetool</code> (<code>merge.tool</code> 에 <code>vscode</code> · <code>intellij</code> …)</td>
+</tr>
+<tr>
+<td>3. 푼 것을 올리기</td>
+<td><code>git add 파일</code></td>
+</tr>
+<tr>
+<td>4. 끝내기</td>
+<td>Merge 는 <code>git commit</code>, Rebase 는 <code>git rebase --continue</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>가운데 「공통 조상」 칸은 <code>merge.conflictStyle zdiff3</code> 일 때 보인다. 양쪽이 무엇을 바꿨는지 알기 쉽다</li>
+<li>Rebase 중에는 <code>--ours</code> 가 옮겨 갈 쪽(<code>main</code>), <code>--theirs</code> 가 내 커밋이다. Merge 때와 반대다</li>
+</ul>
+<h2 id="브랜치-모델">브랜치 모델</h2>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>브랜치</th>
+<th>맞는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Flow</td>
+<td><code>main</code> 하나 + 일마다 짧은 브랜치 → PR → <code>main</code> 에 Merge → 바로 배포</td>
+<td>늘 배포하는 웹 서비스</td>
+</tr>
+<tr>
+<td>Git Flow</td>
+<td><code>main</code>(배포한 판) · <code>develop</code>(다음 판) · <code>feature/*</code> · <code>release/*</code> · <code>hotfix/*</code></td>
+<td>판을 정해 내보내는 제품</td>
+</tr>
+<tr>
+<td>트렁크 기반</td>
+<td><code>main</code> 에 하루에도 여러 번 작게 Merge, 덜 된 기능은 설정(feature flag) 으로 끈다</td>
+<td>CI 가 튼튼한 팀</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Git Flow 의 <code>hotfix/*</code> 는 <code>main</code> 에서 갈라 고친 뒤 <code>main</code> 과 <code>develop</code> 둘 다에 Merge 한다</li>
+<li>브랜치 이름은 <code>feature/로그인</code> · <code>fix/123-timeout</code> 처럼 종류와 이슈 번호를 앞에 둔다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EB%B8%8C%EB%9E%9C%EC%B9%98%EC%99%80-Merge-%EC%9D%98-%EA%B8%B0%EC%B4%88">브랜치와 Merge 의 기초</a> — 빨리 감기 · 3-way Merge · 충돌</li>
+<li><a href="https://git-scm.com/book/ko/v2/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-Rebase-%ED%95%98%EA%B8%B0">Rebase 하기</a> — Rebase 와 그 위험</li>
+<li><a href="https://nvie.com/posts/a-successful-git-branching-model/">A successful Git branching model</a> — Git Flow 원문</li>
+<li><a href="https://docs.github.com/ko/get-started/using-github/github-flow">GitHub flow</a> — GitHub Flow 설명</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Git/">Git</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Git/" rel="tag">Git</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

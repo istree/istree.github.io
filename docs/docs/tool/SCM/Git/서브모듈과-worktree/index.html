@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>서브모듈과 worktree | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/" aria-current="page">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">서브모듈과 worktree</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/" aria-current="page">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>서브모듈은 Git 저장소 안에 다른 Git 저장소를 폴더로 넣고, 그 저장소의 커밋 하나를 가리켜 두는 것이다. 바깥 저장소는 서브모듈의 파일이 아니라 「어느 커밋인가」 만 기록하므로, 받을 때 서브모듈을 따로 받고 갱신할 때도 따로 옮긴다. worktree 는 한 저장소에서 브랜치 여럿을 폴더 여럿에 동시에 꺼내 두는 기능이다. 하던 일을 Stash 하지 않고 다른 브랜치를 옆 폴더에서 고치거나, 에이전트 · 빌드를 브랜치마다 따로 돌릴 때 쓴다.</p>
+<h2 id="서브모듈">서브모듈</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git submodule add URL libs/foo</code></td>
+<td>서브모듈 더하기 — <code>.gitmodules</code> 와 <code>libs/foo</code> 가 생긴다</td>
+</tr>
+<tr>
+<td><code>git clone --recurse-submodules URL</code></td>
+<td>받을 때 서브모듈까지</td>
+</tr>
+<tr>
+<td><code>git submodule update --init --recursive</code></td>
+<td>이미 받은 저장소에서 서브모듈을 받는다 · 기록된 커밋으로 맞춘다</td>
+</tr>
+<tr>
+<td><code>git submodule update --remote libs/foo</code></td>
+<td>서브모듈을 그 리모트 브랜치의 최신 커밋으로 올린다</td>
+</tr>
+<tr>
+<td><code>git submodule status</code></td>
+<td>서브모듈마다 지금 커밋 (<code>-</code> 안 받음 · <code>+</code> 기록과 다름)</td>
+</tr>
+<tr>
+<td><code>git submodule foreach 'git pull'</code></td>
+<td>서브모듈마다 명령</td>
+</tr>
+<tr>
+<td><code>git submodule sync</code></td>
+<td><code>.gitmodules</code> 의 주소가 바뀐 것을 반영한다</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-ini" data-language="ini"><code class="language-ini"><span class="token comment"># .gitmodules</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">submodule "libs/foo"</span><span class="token punctuation">]</span></span>
+    <span class="token key attr-name">path</span> <span class="token punctuation">=</span> <span class="token value attr-value">libs/foo</span>
+    <span class="token key attr-name">url</span> <span class="token punctuation">=</span> <span class="token value attr-value">https://github.com/team/foo.git</span>
+    <span class="token key attr-name">branch</span> <span class="token punctuation">=</span> <span class="token value attr-value">main</span></code></pre>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token comment"># 서브모듈을 새 판으로 올리고 바깥 저장소에 기록하기</span>
+<span class="token function">git</span> submodule update <span class="token parameter variable">--remote</span> libs/foo
+<span class="token function">git</span> <span class="token function">add</span> libs/foo
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"foo 를 최신으로"</span></code></pre>
+<table>
+<thead>
+<tr>
+<th>설정</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git config --global submodule.recurse true</code></td>
+<td><code>pull</code> · <code>switch</code> 할 때 서브모듈도 함께 맞춘다</td>
+</tr>
+<tr>
+<td><code>git config --global status.submoduleSummary true</code></td>
+<td><code>git status</code> 에 서브모듈의 바뀐 커밋을 보인다</td>
+</tr>
+<tr>
+<td><code>git config --global diff.submodule log</code></td>
+<td><code>git diff</code> 에 서브모듈의 커밋 목록을 보인다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>서브모듈 폴더는 브랜치가 아니라 커밋을 꺼낸 상태(Detached HEAD) 다. 안에서 고치려면 먼저 <code>git switch main</code> 한다</li>
+<li>서브모듈 안에서 커밋했으면 서브모듈을 먼저 Push 하고, 바깥 저장소에서 <code>git add libs/foo</code> → 커밋 → Push 한다. 거꾸로 하면 남이 받을 때 없는 커밋을 가리킨다</li>
+<li>서브모듈 지우기: <code>git submodule deinit -f libs/foo</code> → <code>git rm -f libs/foo</code> → <code>rm -rf .git/modules/libs/foo</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인 · 해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서브모듈 폴더가 비어 있다</td>
+<td>받지 않았다 — <code>git submodule update --init --recursive</code></td>
+</tr>
+<tr>
+<td><code>fatal: reference is not a tree</code></td>
+<td>기록된 커밋이 서브모듈 리모트에 Push 되지 않았다 — 서브모듈 쪽 커밋을 올린다</td>
+</tr>
+<tr>
+<td>비공개 서브모듈을 받을 때 인증을 계속 묻는다</td>
+<td>인증 도우미(<code>credential.helper osxkeychain</code>) 를 정하거나, 주소를 SSH 로 바꾸고 <code>git submodule sync</code></td>
+</tr>
+<tr>
+<td>받은 뒤 <code>git status</code> 에 서브모듈이 늘 바뀜으로 나온다</td>
+<td>서브모듈을 다른 커밋으로 옮긴 채다 — 기록대로 되돌리려면 <code>git submodule update</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="worktree">worktree</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git worktree add ../app-hotfix hotfix</code></td>
+<td><code>hotfix</code> 브랜치를 옆 폴더에 꺼낸다</td>
+</tr>
+<tr>
+<td><code>git worktree add -b feature ../app-feature main</code></td>
+<td><code>main</code> 에서 새 브랜치를 만들어 꺼낸다</td>
+</tr>
+<tr>
+<td><code>git worktree list</code></td>
+<td>worktree 목록 · 브랜치 · 커밋</td>
+</tr>
+<tr>
+<td><code>git worktree remove ../app-hotfix</code></td>
+<td>지우기 (고친 것이 있으면 거절, <code>--force</code>)</td>
+</tr>
+<tr>
+<td><code>git worktree prune</code></td>
+<td>폴더를 직접 지운 worktree 의 기록을 정리한다</td>
+</tr>
+<tr>
+<td><code>git worktree move ../a ../b</code></td>
+<td>옮기기</td>
+</tr>
+<tr>
+<td><code>git worktree lock ../a</code></td>
+<td>외장 드라이브처럼 가끔 없는 곳의 기록이 정리되지 않게</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>worktree 들은 <code>.git</code> 저장소 하나를 함께 쓴다. 커밋 · 브랜치 · Stash 가 모두 보이고, 디스크도 저장소 하나 몫만 든다</li>
+<li>같은 브랜치를 두 worktree 에 꺼낼 수 없다. 다른 브랜치를 쓰거나 <code>--detach</code> 로 꺼낸다</li>
+<li><code>node_modules</code> · 빌드 결과처럼 무시한 파일은 worktree 마다 따로 만들어야 한다</li>
+<li>worktree 마다 설정을 따로 두려면 <code>git config extensions.worktreeConfig true</code> 뒤 <code>git config --worktree …</code></li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://git-scm.com/book/ko/v2/Git-%EB%8F%84%EA%B5%AC-%EC%84%9C%EB%B8%8C%EB%AA%A8%EB%93%88">서브모듈</a> — 더하기 · 받기 · 갱신 · 함정</li>
+<li><a href="https://git-scm.com/docs/git-submodule">git-submodule</a> · <a href="https://git-scm.com/docs/git-worktree">git-worktree</a> — 옵션 전부</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Git/">Git</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Git/" rel="tag">Git</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

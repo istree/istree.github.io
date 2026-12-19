@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>리모트 저장소 | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/" aria-current="page">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">리모트 저장소</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/" aria-current="page">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>리모트 저장소는 내 저장소가 주고받는 다른 저장소다. Clone 하면 그 주소가 <code>origin</code> 이라는 이름으로 들어가고, <code>git fetch</code> 가 리모트의 새 커밋을 <code>origin/main</code> 같은 리모트 추적 브랜치로 받아 온다. <code>git pull</code> 은 Fetch 와 Merge(또는 Rebase) 를 한 번에 하고, <code>git push</code> 는 내 커밋을 올린다. 리모트는 여럿 둘 수 있어, 한 저장소를 GitHub 와 회사 서버에 함께 올리거나 원본(upstream) 과 내 포크(origin) 를 나눠 쓴다.</p>
+<h2 id="리모트">리모트</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git remote -v</code></td>
+<td>리모트 이름과 Fetch · Push 주소</td>
+</tr>
+<tr>
+<td><code>git remote add origin URL</code></td>
+<td>리모트 더하기</td>
+</tr>
+<tr>
+<td><code>git remote set-url origin 새URL</code></td>
+<td>주소 바꾸기 (저장소를 옮겼거나 HTTPS ↔ SSH)</td>
+</tr>
+<tr>
+<td><code>git remote rename origin old</code></td>
+<td>이름 바꾸기</td>
+</tr>
+<tr>
+<td><code>git remote remove old</code></td>
+<td>지우기</td>
+</tr>
+<tr>
+<td><code>git remote show origin</code></td>
+<td>브랜치마다 추적 관계 · 지워진 브랜치</td>
+</tr>
+<tr>
+<td><code>git remote prune origin</code></td>
+<td>리모트에서 지워진 브랜치를 로컬의 <code>origin/*</code> 에서도 지운다</td>
+</tr>
+<tr>
+<td><code>git remote set-head origin -d</code></td>
+<td>로컬에 남은 <code>origin/HEAD</code> 를 지운다</td>
+</tr>
+<tr>
+<td><code>git remote set-head origin -a</code></td>
+<td><code>origin/HEAD</code> 를 리모트의 기본 브랜치로 다시 맞춘다</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>주소 형식</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS</td>
+<td><code>https://github.com/user/repo.git</code> — 토큰(PAT) 이나 인증 도우미로 인증</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td><code>git@github.com:user/repo.git</code> — SSH 키로 인증</td>
+</tr>
+<tr>
+<td>로컬 경로</td>
+<td><code>/srv/git/repo.git</code> · <code>file:///srv/git/repo.git</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="받기--올리기">받기 · 올리기</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git fetch</code> · <code>git fetch --all --prune</code></td>
+<td>받기만 · 모든 리모트에서, 지워진 브랜치 정리</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Fetch + Merge (<code>pull.rebase</code> 설정에 따라 Rebase)</td>
+</tr>
+<tr>
+<td><code>git pull --rebase</code> · <code>git pull --ff-only</code></td>
+<td>Rebase 로 · 빨리 감기만</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>지금 브랜치를 추적 브랜치로 올린다</td>
+</tr>
+<tr>
+<td><code>git push -u origin feature</code></td>
+<td>처음 올리면서 추적 관계를 맺는다</td>
+</tr>
+<tr>
+<td><code>git push origin 로컬:리모트</code></td>
+<td>다른 이름으로 올린다 (<code>develop:main</code>)</td>
+</tr>
+<tr>
+<td><code>git push origin --delete feature</code></td>
+<td>리모트 브랜치 지우기</td>
+</tr>
+<tr>
+<td><code>git push --force-with-lease</code></td>
+<td>히스토리를 고친 뒤 올린다 — 그사이 남이 올린 것이 있으면 거절한다</td>
+</tr>
+<tr>
+<td><code>git push --force</code></td>
+<td>무조건 덮어쓴다 — 남의 커밋이 사라질 수 있다</td>
+</tr>
+<tr>
+<td><code>git branch -u origin/main</code></td>
+<td>지금 브랜치의 추적 브랜치를 정한다</td>
+</tr>
+<tr>
+<td><code>git status -sb</code></td>
+<td><code>[ahead 2, behind 1]</code> — 올릴 것 2 · 받을 것 1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>히스토리를 고친 브랜치를 올릴 때는 <code>--force</code> 대신 <code>--force-with-lease</code> 를 쓴다</li>
+<li>옛 글에 나오는 <code>git push origin +master</code> 는 <code>master</code> 만 강제로 올리는 <code>--force</code> 와 같다</li>
+</ul>
+<h2 id="여러-리모트">여러 리모트</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token comment"># 포크해서 일할 때 — 원본은 upstream, 내 포크는 origin</span>
+<span class="token function">git</span> remote <span class="token function">add</span> upstream https://github.com/원본/repo.git
+<span class="token function">git</span> fetch upstream
+<span class="token function">git</span> switch main
+<span class="token function">git</span> merge upstream/main
+<span class="token function">git</span> push origin main</code></pre>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token comment"># 한 번의 push 로 두 곳에 올리기</span>
+<span class="token function">git</span> remote set-url <span class="token parameter variable">--add</span> <span class="token parameter variable">--push</span> origin https://github.com/me/repo.git
+<span class="token function">git</span> remote set-url <span class="token parameter variable">--add</span> <span class="token parameter variable">--push</span> origin https://git.company.com/me/repo.git
+<span class="token function">git</span> remote <span class="token parameter variable">-v</span>
+<span class="token comment"># origin  https://github.com/me/repo.git (fetch)</span>
+<span class="token comment"># origin  https://github.com/me/repo.git (push)</span>
+<span class="token comment"># origin  https://git.company.com/me/repo.git (push)</span></code></pre>
+<ul>
+<li>Push 주소를 하나라도 따로 더하면 Fetch 주소는 Push 에 쓰이지 않는다. 원래 주소도 <code>--add --push</code> 로 함께 더한다</li>
+<li>리모트마다 브랜치를 따로 올리려면 리모트 이름을 나눈다 (<code>git push build develop:main</code> · <code>git push geon develop:main</code>)</li>
+</ul>
+<h2 id="저장소-옮기기">저장소 옮기기</h2>
+<p>다른 서버로 브랜치 · 태그 · 히스토리를 모두 옮긴다. 새 서버에 빈 저장소를 먼저 만든다.</p>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token function">git</span> clone <span class="token parameter variable">--mirror</span> https://old.example.com/team/app.git
+<span class="token builtin class-name">cd</span> app.git
+<span class="token function">git</span> remote set-url <span class="token parameter variable">--push</span> origin https://new.example.com/team/app.git
+<span class="token function">git</span> push <span class="token parameter variable">--mirror</span></code></pre>
+<ul>
+<li><code>--mirror</code> 는 모든 참조(브랜치 · 태그 · 노트) 를 그대로 받고 그대로 올린다. 새 서버에만 있던 브랜치는 지워진다</li>
+<li>옮긴 뒤 각자 <code>git remote set-url origin 새URL</code> 로 주소를 바꾼다</li>
+</ul>
+<h2 id="히스토리-없이-새로-시작">히스토리 없이 새로 시작</h2>
+<p>지금 파일만 남기고 리모트의 히스토리를 모두 지운다. 되돌릴 수 없으므로 먼저 다른 곳에 백업한다.</p>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token function">git</span> switch <span class="token parameter variable">--orphan</span> fresh
+<span class="token function">git</span> <span class="token function">add</span> <span class="token parameter variable">-A</span>
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"Initial commit"</span>
+<span class="token function">git</span> branch <span class="token parameter variable">-D</span> main
+<span class="token function">git</span> branch <span class="token parameter variable">-m</span> main
+<span class="token function">git</span> push <span class="token parameter variable">--force</span> origin main</code></pre>
+<ul>
+<li><code>.git</code> 을 지우고 <code>git init</code> 하는 방법보다 리모트 · 설정이 남아 편하다</li>
+<li>호스팅 서버의 보호 브랜치 설정이 강제 Push 를 막으면 잠시 풀어야 한다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://git-scm.com/book/ko/v2/Git%EC%9D%98-%EA%B8%B0%EC%B4%88-%EB%A6%AC%EB%AA%A8%ED%8A%B8-%EC%A0%80%EC%9E%A5%EC%86%8C">리모트 저장소</a> — remote · fetch · pull · push</li>
+<li><a href="https://git-scm.com/docs/git-push">git-push</a> — <code>--force-with-lease</code> · refspec</li>
+<li><a href="https://git-scm.com/docs/git-remote">git-remote</a> — <code>set-url --push</code> · <code>set-head</code></li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Git/">Git</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Git/" rel="tag">Git</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

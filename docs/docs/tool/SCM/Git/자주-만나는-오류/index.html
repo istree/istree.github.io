@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>자주 만나는 오류 | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/" aria-current="page">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">자주 만나는 오류</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/" aria-current="page">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>Git 의 오류 메시지는 대개 무엇이 막혔는지와 다음에 칠 명령(<code>hint:</code>) 을 함께 보인다. 자주 만나는 것은 리모트가 앞서 있어 Push 가 거절되는 것, 인증이 바뀌어 비밀번호가 안 먹는 것, 커밋하지 않은 수정 때문에 브랜치를 못 바꾸는 것이다. 아래는 메시지로 찾아보는 표다.</p>
+<h2 id="push--pull">Push · Pull</h2>
+<table>
+<thead>
+<tr>
+<th>메시지</th>
+<th>원인 · 해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>! [rejected] main -&gt; main (fetch first)</code> · <code>(non-fast-forward)</code></td>
+<td>리모트에 내가 없는 커밋이 있다 — <code>git pull</code> 로 받아 합친 뒤 Push</td>
+</tr>
+<tr>
+<td><code>hint: You have divergent branches and need to specify how to reconcile them</code></td>
+<td>양쪽이 갈라졌는데 Pull 방식을 정하지 않았다 — <code>git pull --rebase</code> 나 <code>git pull --no-rebase</code>, 늘 쓰려면 <code>git config --global pull.rebase false</code></td>
+</tr>
+<tr>
+<td><code>error: RPC failed; HTTP 400 curl 22 … send-pack: unexpected disconnect while reading sideband packet</code></td>
+<td>HTTP 로 한 번에 보내는 양이 버퍼를 넘었다 — <code>git config --global http.postBuffer 524288000</code> (500 MB) 뒤 다시 Push</td>
+</tr>
+<tr>
+<td><code>remote: error: File big.zip is 120.00 MB; this exceeds GitHub's file size limit of 100.00 MB</code></td>
+<td>호스팅의 파일 크기 제한 — 파일을 히스토리에서 빼거나(<code>git rm --cached</code> → <code>commit --amend</code>) Git LFS 로</td>
+</tr>
+<tr>
+<td><code>! [remote rejected] main -&gt; main (protected branch hook declined)</code></td>
+<td>보호 브랜치라 직접 Push · 강제 Push 를 막았다 — 브랜치를 만들어 PR 로</td>
+</tr>
+<tr>
+<td><code>fatal: refusing to merge unrelated histories</code></td>
+<td>히스토리가 이어지지 않은 두 저장소 — 정말 합칠 것이면 <code>git pull origin main --allow-unrelated-histories</code></td>
+</tr>
+<tr>
+<td><code>fatal: The current branch feature has no upstream branch</code></td>
+<td>추적 브랜치가 없다 — <code>git push -u origin feature</code>, 늘 쓰려면 <code>push.autoSetupRemote true</code></td>
+</tr>
+<tr>
+<td><code>warning: refname 'origin/HEAD' is ambiguous</code> · <code>origin/HEAD</code> 가 없는 브랜치를 가리킨다</td>
+<td>리모트 기본 브랜치가 바뀌었다 — <code>git remote set-head origin -a</code>, 지우려면 <code>-d</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>http.postBuffer</code> 는 HTTP Push 가 400 · 끊김으로 실패할 때만 늘린다. 큰 파일 자체가 문제면 늘려도 호스팅이 거절한다</li>
+</ul>
+<h2 id="인증">인증</h2>
+<table>
+<thead>
+<tr>
+<th>메시지</th>
+<th>원인 · 해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remote: Support for password authentication was removed</code> · <code>Authentication failed</code></td>
+<td>GitHub 는 HTTPS 에 계정 비밀번호를 받지 않는다 — 비밀번호 칸에 개인 접근 토큰(PAT) 을 넣거나 <code>gh auth login</code> → <code>gh auth setup-git</code></td>
+</tr>
+<tr>
+<td>바꾼 토큰을 넣어도 옛 것으로 실패한다</td>
+<td>키체인에 옛 값이 남았다 — 키체인 접근에서 <code>github.com</code> 항목을 지운다 (명령은 표 아래)</td>
+</tr>
+<tr>
+<td><code>git@github.com: Permission denied (publickey)</code></td>
+<td>SSH 키가 없거나 등록되지 않았다 — <code>ssh -T git@github.com</code> 으로 확인, <code>ssh-keygen -t ed25519</code> → 공개 키를 GitHub 에 등록</td>
+</tr>
+<tr>
+<td><code>Host key verification failed</code></td>
+<td>처음 붙는 호스트를 <code>known_hosts</code> 에 넣지 않았다 — <code>ssh -T git@github.com</code> 으로 한 번 붙어 <code>yes</code></td>
+</tr>
+<tr>
+<td>Push 할 때마다 아이디 · 비밀번호를 묻는다</td>
+<td>인증 도우미가 없다 — <code>git config --global credential.helper osxkeychain</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>저장된 인증 정보를 명령으로 지우려면 <code>printf "protocol=https\nhost=github.com\n" | git credential reject</code> 를 실행한다</li>
+</ul>
+<h2 id="로컬">로컬</h2>
+<table>
+<thead>
+<tr>
+<th>메시지</th>
+<th>원인 · 해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error: Your local changes to the following files would be overwritten by checkout</code> · <code>by merge</code></td>
+<td>커밋하지 않은 수정이 덮인다 — <code>git stash</code> → 바꾸기 · Merge → <code>git stash pop</code>, 버릴 것이면 <code>git restore 파일</code></td>
+</tr>
+<tr>
+<td><code>You are in 'detached HEAD' state</code></td>
+<td>브랜치가 아니라 커밋을 꺼냈다 — 여기서 한 커밋을 남기려면 <code>git switch -c 새브랜치</code></td>
+</tr>
+<tr>
+<td><code>fatal: Unable to create '.git/index.lock': File exists</code></td>
+<td>다른 Git 이 돌고 있거나 비정상 종료했다 — 돌고 있는 Git(편집기 · IDE) 이 없으면 <code>rm .git/index.lock</code></td>
+</tr>
+<tr>
+<td><code>fatal: not a git repository (or any of the parent directories): .git</code></td>
+<td>저장소 밖에 있다 — 폴더를 옮기거나 <code>git init</code></td>
+</tr>
+<tr>
+<td><code>warning: in the working copy of 'a.txt', LF will be replaced by CRLF the next time Git touches it</code></td>
+<td>줄 끝 바꾸기 설정이 걸렸다 — 맥 · 리눅스는 <code>core.autocrlf input</code>, 저장소에는 <code>.gitattributes</code> 의 <code>* text=auto eol=lf</code></td>
+</tr>
+<tr>
+<td><code>CONFLICT (content): Merge conflict in app.js</code></td>
+<td>같은 곳을 양쪽에서 고쳤다 — 표시를 고치고 <code>git add</code> → <code>git commit</code> (Rebase 면 <code>git rebase --continue</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="이상한-동작">이상한 동작</h2>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인 · 해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>파일이 <code>git status</code> 에 안 나오고 <code>git add</code> 해도 올라가지 않는다</td>
+<td>어딘가에서 무시한다 — <code>git check-ignore -v 파일</code> 이 그 규칙이 적힌 파일(<code>.gitignore</code> · <code>~/.gitignore_global</code> · <code>.git/info/exclude</code>) 과 줄을 보인다. 그래도 넣으려면 <code>git add -f 파일</code></td>
+</tr>
+<tr>
+<td><code>.gitignore</code> 에 적었는데 계속 추적한다</td>
+<td>이미 커밋한 파일이다 — <code>git rm --cached 파일</code> → 커밋</td>
+</tr>
+<tr>
+<td>맥에서 파일 이름의 대소문자만 바꾼 것이 기록되지 않는다</td>
+<td>파일 시스템이 대소문자를 가리지 않는다(<code>core.ignorecase=true</code>) — <code>git mv -f readme.md README.md</code></td>
+</tr>
+<tr>
+<td>한글 파일 이름이 <code>"\355\225\234…"</code> 로 보인다</td>
+<td>이름을 이스케이프한다 — <code>git config --global core.quotePath false</code></td>
+</tr>
+<tr>
+<td>같은 내용인데 파일 전체가 바뀜으로 나온다</td>
+<td>줄 끝(CRLF ↔ LF) 이나 실행 권한이 바뀌었다 — <code>git diff --stat</code> · <code>git diff -w</code>, 권한은 <code>git config core.fileMode false</code></td>
+</tr>
+<tr>
+<td><code>git log</code> 에 지운 브랜치의 커밋이 안 보인다</td>
+<td>브랜치가 없어 가리키는 이름이 없다 — <code>git reflog</code> 에서 해시를 찾아 <code>git branch 이름 해시</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://ohshitgit.com/ko">Oh Shit, Git!?!</a> — 꼬였을 때 되돌리는 명령</li>
+<li><a href="https://docs.github.com/ko/authentication/troubleshooting-ssh">GitHub Docs — Troubleshooting</a> — SSH 인증 문제</li>
+<li><a href="https://docs.github.com/ko/repositories/working-with-files/managing-large-files/about-large-files-on-github">About large files on GitHub</a> — 파일 크기 제한 · Git LFS</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Git/">Git</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Git/" rel="tag">Git</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

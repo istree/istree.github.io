@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>인증 | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/" aria-current="page">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">인증</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/" aria-current="page">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>GitHub 저장소를 <code>git</code> 으로 주고받을 때는 HTTPS 나 SSH 로 인증한다. HTTPS 는 2021 년 8 월부터 계정 비밀번호를 받지 않아, 비밀번호 칸에 개인 접근 토큰(PAT) 을 넣거나 GitHub CLI 의 로그인(<code>gh auth login</code>) 을 인증 도우미로 쓴다. SSH 는 내 공개 키를 계정에 등록해 두고 <code>git@github.com:</code> 주소로 붙는다. 서버 · Actions 가 다른 저장소에 붙을 때는 그 저장소에만 걸리는 배포 키나, 권한을 좁힌 세분화된 토큰을 쓴다.</p>
+<h2 id="고르기">고르기</h2>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>쓰는 곳</th>
+<th>주소</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh auth login</code> + <code>gh auth setup-git</code></td>
+<td>내 맥에서 늘 쓰기 — 가장 간단</td>
+<td><code>https://github.com/…</code></td>
+</tr>
+<tr>
+<td>개인 접근 토큰(PAT)</td>
+<td><code>gh</code> 없는 서버 · 스크립트 · 다른 도구</td>
+<td><code>https://github.com/…</code></td>
+</tr>
+<tr>
+<td>SSH 키</td>
+<td>내 맥 · 서버</td>
+<td><code>git@github.com:user/repo.git</code></td>
+</tr>
+<tr>
+<td>배포 키 (Deploy key)</td>
+<td>서버 · Actions 가 저장소 하나에만</td>
+<td><code>git@github.com:user/repo.git</code></td>
+</tr>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Actions 안에서 그 저장소</td>
+<td>Actions 가 저절로 준다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gh-로-로그인">gh 로 로그인</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh">gh auth login            <span class="token comment"># GitHub.com → HTTPS → 브라우저로 로그인</span>
+gh auth setup-git        <span class="token comment"># git 의 인증 도우미를 gh 로</span>
+gh auth status           <span class="token comment"># 로그인한 계정 · 토큰 범위</span></code></pre>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh auth login --with-token &lt; token.txt</code></td>
+<td>브라우저 없이 토큰으로 (서버)</td>
+</tr>
+<tr>
+<td><code>gh auth refresh -s workflow</code></td>
+<td>범위 더하기 — <code>.github/workflows/</code> 를 고쳐 Push 할 때 필요</td>
+</tr>
+<tr>
+<td><code>gh auth token</code></td>
+<td>지금 토큰을 출력한다 (다른 도구에 넘길 때)</td>
+</tr>
+<tr>
+<td><code>gh auth switch</code></td>
+<td>로그인한 여러 계정 사이에서 바꾸기</td>
+</tr>
+<tr>
+<td><code>gh auth logout</code></td>
+<td>로그아웃</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>setup-git</code> 은 <code>~/.gitconfig</code> 에 <code>credential.https://github.com.helper = !gh auth git-credential</code> 을 넣는다</li>
+</ul>
+<h2 id="개인-접근-토큰-pat">개인 접근 토큰 (PAT)</h2>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fine-grained (세분화된)</td>
+<td>저장소를 골라 권한(Contents · Pull requests · Workflows …) 마다 읽기 · 쓰기를 준다. 만료일이 있다 — 먼저 고려한다</td>
+</tr>
+<tr>
+<td>Classic</td>
+<td>범위(<code>repo</code> · <code>workflow</code> · <code>read:org</code> …) 로 계정의 모든 저장소에 걸린다</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>만들기</td>
+<td>프로필 › Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</td>
+</tr>
+<tr>
+<td>고를 것</td>
+<td>이름 · 만료일 · Repository access(고른 저장소만) · Permissions(Contents: Read and write)</td>
+</tr>
+<tr>
+<td>쓰기</td>
+<td><code>git push</code> 가 비밀번호를 물을 때 토큰을 붙여 넣는다. 키체인이 기억한다</td>
+</tr>
+<tr>
+<td>바꾸기</td>
+<td>만료되면 새로 만들고, 키체인의 <code>github.com</code> 항목을 지운 뒤 다시 넣는다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>토큰은 만들 때 한 번만 보인다. 비밀번호 관리자에 넣어 둔다</li>
+<li>저장소 주소에 토큰을 넣지 않는다(<code>https://user:토큰@github.com/…</code>). <code>.git/config</code> · 셸 기록 · 빌드 설정에 평문으로 남는다</li>
+</ul>
+<h2 id="ssh-키">SSH 키</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh">ssh-keygen <span class="token parameter variable">-t</span> ed25519 <span class="token parameter variable">-C</span> <span class="token string">"gildong@example.com"</span>     <span class="token comment"># ~/.ssh/id_ed25519(.pub)</span>
+gh ssh-key <span class="token function">add</span> ~/.ssh/id_ed25519.pub <span class="token parameter variable">--title</span> <span class="token string">"MacBook"</span>
+<span class="token function">ssh</span> <span class="token parameter variable">-T</span> git@github.com
+<span class="token comment"># Hi gildong! You've successfully authenticated, but GitHub does not provide shell access.</span></code></pre>
+<pre class="language-text" data-language="text"><code class="language-text"># ~/.ssh/config — 맥 키체인에 암호를 기억하고, 계정 둘을 나눠 쓰기
+Host github.com
+    AddKeysToAgent yes
+    UseKeychain yes
+    IdentityFile ~/.ssh/id_ed25519
+
+Host github-work
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_work</code></pre>
+<ul>
+<li>회사 계정 저장소는 <code>git@github-work:company/repo.git</code> 처럼 별명 호스트로 Clone 한다</li>
+<li>웹 화면은 Settings › SSH and GPG keys 에서 등록한다</li>
+<li>HTTPS 로 받은 저장소를 SSH 로 바꾸려면 <code>git remote set-url origin git@github.com:user/repo.git</code></li>
+</ul>
+<h2 id="배포-키--actions-에서-다른-저장소">배포 키 · Actions 에서 다른 저장소</h2>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>만드는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>배포 키</td>
+<td>키 쌍을 만들어 공개 키를 대상 저장소 Settings › Deploy keys 에 (쓰기는 Allow write access), 비밀 키를 보내는 저장소의 Secrets 에</td>
+</tr>
+<tr>
+<td>세분화된 토큰</td>
+<td>대상 저장소만 골라 Contents: Read and write 로 만들고, 보내는 저장소의 Secrets 에 <code>PAT</code> 같은 이름으로 넣는다</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># 배포 키로 — 비밀 키를 secrets.DEPLOY_KEY 에</span>
+<span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v7
+  <span class="token key atrule">with</span><span class="token punctuation">:</span>
+    <span class="token key atrule">repository</span><span class="token punctuation">:</span> user/site
+    <span class="token key atrule">ssh-key</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> secrets.DEPLOY_KEY <span class="token punctuation">}</span><span class="token punctuation">}</span>
+    <span class="token key atrule">path</span><span class="token punctuation">:</span> site
+
+<span class="token comment"># 토큰으로 — secrets.PAT 에</span>
+<span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v7
+  <span class="token key atrule">with</span><span class="token punctuation">:</span>
+    <span class="token key atrule">repository</span><span class="token punctuation">:</span> user/play
+    <span class="token key atrule">token</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> secrets.PAT <span class="token punctuation">}</span><span class="token punctuation">}</span>
+    <span class="token key atrule">path</span><span class="token punctuation">:</span> play</code></pre>
+<ul>
+<li>이렇게 받은 폴더에서 <code>git commit</code> → <code>git push</code> 하면 그 키 · 토큰으로 올라간다</li>
+<li>기본 <code>GITHUB_TOKEN</code> 은 워크플로가 도는 저장소에만 쓸 수 있다. 다른 저장소에 Push 하려면 위의 둘 가운데 하나가 있어야 한다</li>
+</ul>
+<h2 id="2단계-인증">2단계 인증</h2>
+<ul>
+<li>코드를 올리는 계정은 2단계 인증을 켜야 한다 (Settings › Password and authentication)</li>
+<li>인증 앱 · 패스키 · 보안 키를 쓰고, 복구 코드를 따로 보관한다</li>
+<li>2단계 인증을 켜도 <code>git</code> 의 HTTPS 인증은 토큰 · <code>gh</code> 로 그대로 된다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://docs.github.com/ko/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Managing your personal access tokens</a> — 토큰 만들기 · 종류</li>
+<li><a href="https://docs.github.com/ko/authentication/connecting-to-github-with-ssh">Connecting to GitHub with SSH</a> — 키 만들기 · 등록 · 확인</li>
+<li><a href="https://docs.github.com/ko/authentication/connecting-to-github-with-ssh/managing-deploy-keys">Managing deploy keys</a> — 배포 키</li>
+<li><a href="https://cli.github.com/manual/gh_auth">gh auth</a> — 로그인 명령</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/GitHub/">GitHub</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/GitHub/" rel="tag">GitHub</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

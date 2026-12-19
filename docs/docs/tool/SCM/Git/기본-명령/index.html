@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>기본 명령 | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/" aria-current="page">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">기본 명령</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/" aria-current="page">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>Git 의 하루 일은 워킹 디렉토리에서 파일을 고치고, 커밋할 것만 Staging Area 에 올리고(<code>add</code>), 커밋하는 것의 반복이다. 파일은 추적하지 않는(Untracked) 상태와, 추적하는(Tracked) 상태 가운데 수정하지 않음 · 수정함(Modified) · Staged 를 오간다. <code>git status</code> 가 지금 상태와 다음에 칠 명령을 알려 주고, <code>git log</code> · <code>git diff</code> 로 히스토리와 바뀐 곳을 본다. 예전에 <code>checkout</code> 하나로 하던 브랜치 바꾸기와 파일 되돌리기는 <code>switch</code> · <code>restore</code> 로 나뉘었다.</p>
+<h2 id="시작">시작</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code></td>
+<td>지금 폴더를 새 저장소로 (<code>.git/</code> 을 만든다)</td>
+</tr>
+<tr>
+<td><code>git clone URL</code> · <code>git clone URL 폴더</code></td>
+<td>리모트 저장소를 받아 온다</td>
+</tr>
+<tr>
+<td><code>git clone --depth 1 URL</code></td>
+<td>마지막 커밋만 받는다 (얕은 Clone)</td>
+</tr>
+<tr>
+<td><code>git clone -b 브랜치 URL</code></td>
+<td>그 브랜치를 꺼낸 채로 받는다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="고치고-커밋하기">고치고 커밋하기</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code> · <code>git status -sb</code></td>
+<td>상태 · 짧게 (브랜치와 앞서고 뒤처진 수 포함)</td>
+</tr>
+<tr>
+<td><code>git add 파일</code> · <code>git add .</code></td>
+<td>파일 · 지금 폴더 아래 모두를 Staging Area 에</td>
+</tr>
+<tr>
+<td><code>git add -p</code></td>
+<td>바뀐 덩어리(hunk) 마다 물어 골라 올린다</td>
+</tr>
+<tr>
+<td><code>git add -u</code></td>
+<td>추적하는 파일의 수정 · 삭제만 (새 파일은 빼고)</td>
+</tr>
+<tr>
+<td><code>git commit -m "메시지"</code></td>
+<td>커밋</td>
+</tr>
+<tr>
+<td><code>git commit -am "메시지"</code></td>
+<td>추적하는 파일을 올리면서 커밋 (새 파일은 빠진다)</td>
+</tr>
+<tr>
+<td><code>git commit -v</code></td>
+<td>편집기에 바뀐 내용을 함께 보이며 메시지를 쓴다</td>
+</tr>
+<tr>
+<td><code>git rm 파일</code> · <code>git rm --cached 파일</code></td>
+<td>지우고 올리기 · 파일은 두고 추적만 그만</td>
+</tr>
+<tr>
+<td><code>git mv 옛이름 새이름</code></td>
+<td>이름 바꾸기</td>
+</tr>
+</tbody>
+</table>
+<p><code>git status -s</code> 의 두 글자는 왼쪽이 Staging Area, 오른쪽이 워킹 디렉토리다.</p>
+<table>
+<thead>
+<tr>
+<th>표시</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>??</code></td>
+<td>추적하지 않는 새 파일</td>
+</tr>
+<tr>
+<td><code>A </code></td>
+<td>새 파일을 올림</td>
+</tr>
+<tr>
+<td><code> M</code></td>
+<td>고쳤지만 올리지 않음</td>
+</tr>
+<tr>
+<td><code>M </code></td>
+<td>고친 것을 올림</td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>올린 뒤 또 고침 — 커밋에는 올린 때의 내용만 들어간다</td>
+</tr>
+<tr>
+<td><code> D</code> · <code>D </code></td>
+<td>지움 · 지운 것을 올림</td>
+</tr>
+<tr>
+<td><code>R </code></td>
+<td>이름 바꿈</td>
+</tr>
+<tr>
+<td><code>UU</code></td>
+<td>충돌</td>
+</tr>
+</tbody>
+</table>
+<h2 id="되돌리기--restore">되돌리기 — restore</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git restore 파일</code></td>
+<td>워킹 디렉토리의 고친 것을 버린다 (마지막으로 올린 · 커밋한 내용으로)</td>
+</tr>
+<tr>
+<td><code>git restore --staged 파일</code></td>
+<td>Staging Area 에서 내린다 (Unstage). 고친 내용은 남는다</td>
+</tr>
+<tr>
+<td><code>git restore --staged --worktree 파일</code></td>
+<td>둘 다 — 마지막 커밋으로</td>
+</tr>
+<tr>
+<td><code>git restore --source=HEAD~2 파일</code></td>
+<td>두 커밋 전의 내용으로</td>
+</tr>
+<tr>
+<td><code>git restore -p 파일</code></td>
+<td>덩어리마다 물어 버린다</td>
+</tr>
+<tr>
+<td><code>git clean -n</code> · <code>git clean -fd</code></td>
+<td>추적하지 않는 파일 · 폴더를 지울 목록 보기 · 지우기</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>restore</code> 로 버린 수정은 되살릴 수 없다. 커밋하거나 Stash 한 것만 나중에 찾을 수 있다</li>
+<li>옛 명령과의 짝: <code>git checkout -- 파일</code> = <code>git restore 파일</code>, <code>git reset HEAD 파일</code> = <code>git restore --staged 파일</code></li>
+</ul>
+<h2 id="브랜치-바꾸기--switch">브랜치 바꾸기 — switch</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git switch 브랜치</code></td>
+<td>그 브랜치로</td>
+</tr>
+<tr>
+<td><code>git switch -c 새브랜치</code></td>
+<td>만들고 옮긴다 (<code>checkout -b</code>)</td>
+</tr>
+<tr>
+<td><code>git switch -c 새브랜치 origin/feature</code></td>
+<td>리모트 브랜치에서 만든다</td>
+</tr>
+<tr>
+<td><code>git switch -</code></td>
+<td>바로 전 브랜치로</td>
+</tr>
+<tr>
+<td><code>git switch --detach 커밋</code></td>
+<td>브랜치 없이 그 커밋을 꺼낸다 (Detached HEAD)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="보기">보기</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git log --oneline --graph --all</code></td>
+<td>모든 브랜치를 한 줄씩 그래프로</td>
+</tr>
+<tr>
+<td><code>git log -p 파일</code></td>
+<td>그 파일의 히스토리와 변경 내용</td>
+</tr>
+<tr>
+<td><code>git log --author=홍길동 --since=2.weeks</code></td>
+<td>작성자 · 기간으로 거르기</td>
+</tr>
+<tr>
+<td><code>git log -S "함수이름"</code></td>
+<td>그 글자가 생기거나 없어진 커밋</td>
+</tr>
+<tr>
+<td><code>git log main..feature</code></td>
+<td><code>feature</code> 에만 있는 커밋</td>
+</tr>
+<tr>
+<td><code>git show 커밋</code> · <code>git show 커밋:파일</code></td>
+<td>커밋의 변경 · 그때의 파일 내용</td>
+</tr>
+<tr>
+<td><code>git diff</code> · <code>git diff --staged</code></td>
+<td>아직 올리지 않은 것 · 올린 것</td>
+</tr>
+<tr>
+<td><code>git diff main...feature</code></td>
+<td>갈라진 뒤 <code>feature</code> 에서 바뀐 것</td>
+</tr>
+<tr>
+<td><code>git diff --stat</code> · <code>--name-only</code></td>
+<td>파일마다 줄 수 · 파일 이름만</td>
+</tr>
+<tr>
+<td><code>git blame -L 10,20 파일</code></td>
+<td>그 줄을 마지막으로 고친 커밋 · 사람</td>
+</tr>
+<tr>
+<td><code>git shortlog -sn</code></td>
+<td>사람마다 커밋 수</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>커밋 가리키기</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HEAD</code></td>
+<td>지금 꺼낸 커밋</td>
+</tr>
+<tr>
+<td><code>HEAD~1</code> · <code>HEAD~3</code></td>
+<td>한 · 세 커밋 전 (첫째 부모를 따라)</td>
+</tr>
+<tr>
+<td><code>HEAD^2</code></td>
+<td>Merge 커밋의 둘째 부모</td>
+</tr>
+<tr>
+<td><code>main@{yesterday}</code> · <code>HEAD@{2}</code></td>
+<td>어제의 <code>main</code> · reflog 의 두 번째 전 자리</td>
+</tr>
+<tr>
+<td><code>a1b2c3d</code></td>
+<td>커밋 해시 앞 몇 글자</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stash--하던-일-잠시-치우기">Stash — 하던 일 잠시 치우기</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git stash</code> · <code>git stash -m "메모"</code></td>
+<td>고친 것을 치우고 워킹 디렉토리를 깨끗하게</td>
+</tr>
+<tr>
+<td><code>git stash -u</code></td>
+<td>추적하지 않는 새 파일도</td>
+</tr>
+<tr>
+<td><code>git stash list</code> · <code>git stash show -p stash@{1}</code></td>
+<td>목록 · 내용</td>
+</tr>
+<tr>
+<td><code>git stash pop</code> · <code>git stash apply</code></td>
+<td>되살리고 지우기 · 되살리고 남기기</td>
+</tr>
+<tr>
+<td><code>git stash drop stash@{1}</code> · <code>git stash clear</code></td>
+<td>하나 · 모두 지우기</td>
+</tr>
+<tr>
+<td><code>git stash branch 새브랜치</code></td>
+<td>Stash 를 새 브랜치에 되살린다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gitignore">.gitignore</h2>
+<pre class="language-gitignore" data-language="gitignore"><code class="language-gitignore"><span class="token comment"># 폴더</span>
+<span class="token entry string">node_modules<span class="token punctuation">/</span></span>
+<span class="token entry string">build<span class="token punctuation">/</span></span>
+<span class="token comment"># 확장자</span>
+<span class="token entry string"><span class="token operator">*</span>.log</span>
+<span class="token comment"># 이 자리의 것만 (하위 폴더는 빼고)</span>
+<span class="token entry string"><span class="token punctuation">/</span>config.local.json</span>
+<span class="token comment"># 예외 — 무시한 것 가운데 이것은 넣는다</span>
+<span class="token entry string"><span class="token operator">!</span>keep.log</span>
+<span class="token comment"># 어느 깊이든</span>
+<span class="token entry string"><span class="token operator">**</span><span class="token punctuation">/</span>tmp<span class="token punctuation">/</span></span></code></pre>
+<ul>
+<li>이미 커밋한 파일은 <code>.gitignore</code> 에 적어도 계속 추적한다. <code>git rm --cached 파일</code> 로 추적을 그만둔다</li>
+<li>빈 폴더는 Git 이 담지 않는다. 폴더를 남기려면 <code>.gitkeep</code> 같은 빈 파일을 둔다</li>
+</ul>
+<h2 id="태그">태그</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git tag</code> · <code>git tag -l "v1.*"</code></td>
+<td>목록</td>
+</tr>
+<tr>
+<td><code>git tag -a v1.2.0 -m "1.2.0"</code></td>
+<td>주석 태그 (작성자 · 날짜 · 메시지)</td>
+</tr>
+<tr>
+<td><code>git tag v1.2.0 커밋</code></td>
+<td>가벼운 태그</td>
+</tr>
+<tr>
+<td><code>git push origin v1.2.0</code> · <code>git push --tags</code></td>
+<td>태그 올리기 (Push 는 태그를 저절로 올리지 않는다)</td>
+</tr>
+<tr>
+<td><code>git tag -d v1.2.0</code> · <code>git push origin --delete v1.2.0</code></td>
+<td>로컬 · 리모트 태그 지우기</td>
+</tr>
+</tbody>
+</table>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://git-scm.com/book/ko/v2/Git%EC%9D%98-%EA%B8%B0%EC%B4%88-%EC%88%98%EC%A0%95%ED%95%98%EA%B3%A0-%EC%A0%80%EC%9E%A5%EC%86%8C%EC%97%90-%EC%A0%80%EC%9E%A5%ED%95%98%EA%B8%B0">수정하고 저장소에 저장하기</a> — 파일 상태 · <code>add</code> · <code>commit</code></li>
+<li><a href="https://git-scm.com/book/ko/v2/Git%EC%9D%98-%EA%B8%B0%EC%B4%88-%EB%90%98%EB%8F%8C%EB%A6%AC%EA%B8%B0">되돌리기</a> — Unstage · 수정 버리기</li>
+<li><a href="https://git-scm.com/docs/git-restore">git-restore</a> · <a href="https://git-scm.com/docs/git-switch">git-switch</a> — 옵션 전부</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Git/">Git</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Git/" rel="tag">Git</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

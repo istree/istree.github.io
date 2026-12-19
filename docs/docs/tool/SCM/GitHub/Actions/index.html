@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Actions | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/" aria-current="page">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">Actions</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/" aria-current="page">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>GitHub Actions 는 저장소의 <code>.github/workflows/*.yml</code> 에 적은 워크플로를 GitHub 의 가상 머신(러너) 에서 돌리는 CI/CD 다. 워크플로는 언제 돌지(<code>on</code> — Push · PR · 시간 · 수동) 와 잡(<code>jobs</code>) 으로 이루어지고, 잡은 러너 하나에서 단계(<code>steps</code>) 를 차례로 실행한다. 단계는 셸 명령(<code>run</code>) 이거나 남이 만든 액션(<code>uses: actions/checkout@v7</code>) 이다. 비밀번호 · 토큰은 저장소의 Secrets 에 넣고 <code>${{ secrets.이름 }}</code> 으로 꺼내며, 공개 저장소와 GitHub 호스트 러너의 기본 사용량은 무료다.</p>
+<h2 id="워크플로-예">워크플로 예</h2>
+<pre class="language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># .github/workflows/ci.yml</span>
+<span class="token key atrule">name</span><span class="token punctuation">:</span> CI
+
+<span class="token key atrule">on</span><span class="token punctuation">:</span>
+  <span class="token key atrule">push</span><span class="token punctuation">:</span>
+    <span class="token key atrule">branches</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>main<span class="token punctuation">]</span>
+  <span class="token key atrule">pull_request</span><span class="token punctuation">:</span>
+  <span class="token key atrule">workflow_dispatch</span><span class="token punctuation">:</span>
+
+<span class="token key atrule">permissions</span><span class="token punctuation">:</span>
+  <span class="token key atrule">contents</span><span class="token punctuation">:</span> read
+
+<span class="token key atrule">concurrency</span><span class="token punctuation">:</span>
+  <span class="token key atrule">group</span><span class="token punctuation">:</span> ci<span class="token punctuation">-</span>$<span class="token punctuation">{</span><span class="token punctuation">{</span> github.ref <span class="token punctuation">}</span><span class="token punctuation">}</span>
+  <span class="token key atrule">cancel-in-progress</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+
+<span class="token key atrule">jobs</span><span class="token punctuation">:</span>
+  <span class="token key atrule">test</span><span class="token punctuation">:</span>
+    <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
+    <span class="token key atrule">strategy</span><span class="token punctuation">:</span>
+      <span class="token key atrule">matrix</span><span class="token punctuation">:</span>
+        <span class="token key atrule">node</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">22</span><span class="token punctuation">,</span> <span class="token number">24</span><span class="token punctuation">]</span>
+    <span class="token key atrule">steps</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v7
+      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/setup<span class="token punctuation">-</span>node@v7
+        <span class="token key atrule">with</span><span class="token punctuation">:</span>
+          <span class="token key atrule">node-version</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> matrix.node <span class="token punctuation">}</span><span class="token punctuation">}</span>
+          <span class="token key atrule">cache</span><span class="token punctuation">:</span> npm
+      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> npm ci
+      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> npm test
+
+  <span class="token key atrule">deploy</span><span class="token punctuation">:</span>
+    <span class="token key atrule">needs</span><span class="token punctuation">:</span> test
+    <span class="token key atrule">if</span><span class="token punctuation">:</span> github.ref == 'refs/heads/main'
+    <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
+    <span class="token key atrule">environment</span><span class="token punctuation">:</span> production
+    <span class="token key atrule">steps</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v7
+      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> ./deploy.sh
+        <span class="token key atrule">env</span><span class="token punctuation">:</span>
+          <span class="token key atrule">API_TOKEN</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> secrets.API_TOKEN <span class="token punctuation">}</span><span class="token punctuation">}</span></code></pre>
+<h2 id="키">키</h2>
+<table>
+<thead>
+<tr>
+<th>키</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Actions 탭에 보일 이름</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>트리거 (아래 표)</td>
+</tr>
+<tr>
+<td><code>permissions</code></td>
+<td><code>GITHUB_TOKEN</code> 의 권한 — <code>contents: write</code> · <code>pull-requests: write</code> … 필요한 만큼만</td>
+</tr>
+<tr>
+<td><code>concurrency</code></td>
+<td>같은 <code>group</code> 의 실행이 겹치지 않게. <code>cancel-in-progress: true</code> 면 앞의 실행을 취소한다</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>워크플로 · 잡 · 단계의 환경 변수</td>
+</tr>
+<tr>
+<td><code>jobs.&lt;id&gt;.runs-on</code></td>
+<td>러너 — <code>ubuntu-latest</code> · <code>macos-latest</code> · <code>windows-latest</code> · <code>self-hosted</code></td>
+</tr>
+<tr>
+<td><code>jobs.&lt;id&gt;.needs</code></td>
+<td>앞 잡이 끝난 뒤에 (없으면 잡들은 함께 돈다)</td>
+</tr>
+<tr>
+<td><code>jobs.&lt;id&gt;.if</code></td>
+<td>조건이 참일 때만</td>
+</tr>
+<tr>
+<td><code>jobs.&lt;id&gt;.strategy.matrix</code></td>
+<td>값마다 잡을 여럿으로 펼친다</td>
+</tr>
+<tr>
+<td><code>jobs.&lt;id&gt;.environment</code></td>
+<td>배포 환경 — 승인 · 환경별 시크릿</td>
+</tr>
+<tr>
+<td><code>jobs.&lt;id&gt;.timeout-minutes</code></td>
+<td>잡의 시간 제한 (기본 360)</td>
+</tr>
+<tr>
+<td><code>steps[].uses</code> · <code>with</code></td>
+<td>액션과 그 입력</td>
+</tr>
+<tr>
+<td><code>steps[].run</code> · <code>shell</code> · <code>working-directory</code></td>
+<td>셸 명령 · 셸 · 폴더</td>
+</tr>
+<tr>
+<td><code>steps[].id</code> · <code>if</code> · <code>continue-on-error</code></td>
+<td>다음 단계에서 가리킬 이름 · 조건 · 실패해도 계속</td>
+</tr>
+</tbody>
+</table>
+<h2 id="트리거">트리거</h2>
+<table>
+<thead>
+<tr>
+<th><code>on</code></th>
+<th>언제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>push: branches: [main]</code> · <code>paths: ['src/**']</code></td>
+<td>그 브랜치에 · 그 파일이 바뀐 Push</td>
+</tr>
+<tr>
+<td><code>pull_request: types: [opened, synchronize]</code></td>
+<td>PR 이 열리거나 커밋이 더해질 때</td>
+</tr>
+<tr>
+<td><code>schedule: - cron: "30 2 * * *"</code></td>
+<td>정해진 시각 — UTC 기준 (한국 시간 11:30)</td>
+</tr>
+<tr>
+<td><code>workflow_dispatch: inputs: …</code></td>
+<td>Actions 탭 · <code>gh workflow run</code> 으로 수동 실행, 입력값을 받는다</td>
+</tr>
+<tr>
+<td><code>release: types: [published]</code></td>
+<td>릴리스를 내면</td>
+</tr>
+<tr>
+<td><code>workflow_call</code></td>
+<td>다른 워크플로가 부른다 (재사용 워크플로)</td>
+</tr>
+<tr>
+<td><code>repository_dispatch</code></td>
+<td>API 로 바깥에서 부른다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>schedule</code> 은 정한 시각보다 몇 분 늦게 돌기도 한다. 60 일 동안 저장소에 활동이 없으면 꺼진다</li>
+<li>포크에서 온 PR 의 <code>pull_request</code> 실행에는 시크릿이 넘어가지 않는다</li>
+</ul>
+<h2 id="표현식과-값-넘기기">표현식과 값 넘기기</h2>
+<table>
+<thead>
+<tr>
+<th>쓰는 법</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${{ github.ref_name }}</code> · <code>github.sha</code> · <code>github.actor</code> · <code>github.event_name</code></td>
+<td>브랜치 이름 · 커밋 · 실행한 사람 · 이벤트</td>
+</tr>
+<tr>
+<td><code>${{ secrets.PAT }}</code> · <code>${{ vars.NODE_VERSION }}</code></td>
+<td>시크릿 · 변수</td>
+</tr>
+<tr>
+<td><code>${{ inputs.force }}</code></td>
+<td><code>workflow_dispatch</code> 의 입력</td>
+</tr>
+<tr>
+<td><code>${{ steps.check.outputs.skip }}</code></td>
+<td>앞 단계의 출력</td>
+</tr>
+<tr>
+<td><code>echo "skip=true" &gt;&gt; "$GITHUB_OUTPUT"</code></td>
+<td>단계의 출력을 정한다</td>
+</tr>
+<tr>
+<td><code>echo "VERSION=1.2" &gt;&gt; "$GITHUB_ENV"</code></td>
+<td>다음 단계들의 환경 변수</td>
+</tr>
+<tr>
+<td><code>echo "### 결과" &gt;&gt; "$GITHUB_STEP_SUMMARY"</code></td>
+<td>실행 요약 화면에 마크다운</td>
+</tr>
+<tr>
+<td><code>if: success()</code> · <code>failure()</code> · <code>always()</code> · <code>cancelled()</code></td>
+<td>앞 단계의 결과에 따라</td>
+</tr>
+</tbody>
+</table>
+<h2 id="시크릿--변수">시크릿 · 변수</h2>
+<table>
+<thead>
+<tr>
+<th>자리</th>
+<th>넣는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>저장소 시크릿</td>
+<td>Settings › Secrets and variables › Actions › New repository secret, 또는 <code>gh secret set 이름</code></td>
+</tr>
+<tr>
+<td>환경 시크릿</td>
+<td>Settings › Environments › 환경 › Environment secrets — 그 <code>environment</code> 의 잡에만</td>
+</tr>
+<tr>
+<td>조직 시크릿</td>
+<td>조직 Settings 에서 넣고 저장소를 고른다</td>
+</tr>
+<tr>
+<td>변수</td>
+<td>같은 화면의 Variables — 비밀이 아닌 값 (<code>vars.이름</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>시크릿은 로그에 <code>***</code> 로 가려진다. 값을 바꿔 출력하면(base64 등) 가려지지 않으니 출력하지 않는다</li>
+<li>다른 저장소에 Push 하려면 기본 <code>GITHUB_TOKEN</code> 대신 배포 키나 세분화된 토큰을 시크릿에 넣어 <code>actions/checkout</code> 의 <code>ssh-key</code> · <code>token</code> 에 준다</li>
+</ul>
+<h2 id="자주-쓰는-액션">자주 쓰는 액션</h2>
+<table>
+<thead>
+<tr>
+<th>액션</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>actions/checkout@v7</code></td>
+<td>저장소 받기 — <code>fetch-depth: 0</code> 히스토리 전부, <code>repository</code> · <code>path</code> 로 다른 저장소</td>
+</tr>
+<tr>
+<td><code>actions/setup-node@v7</code> · <code>setup-python@v7</code> · <code>setup-java@v6</code> · <code>setup-go@v7</code></td>
+<td>언어 런타임 · 패키지 캐시(<code>cache: npm</code>)</td>
+</tr>
+<tr>
+<td><code>actions/cache@v6</code></td>
+<td>폴더를 키로 캐시</td>
+</tr>
+<tr>
+<td><code>actions/upload-artifact@v7</code> · <code>download-artifact@v8</code></td>
+<td>잡 사이 · 실행 뒤에 파일을 넘긴다</td>
+</tr>
+<tr>
+<td><code>docker/build-push-action@v7</code></td>
+<td>이미지 빌드 · 레지스트리에 Push</td>
+</tr>
+<tr>
+<td><code>actions/upload-pages-artifact@v5</code> · <code>actions/deploy-pages@v5</code></td>
+<td>GitHub Pages 배포</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>액션은 <code>@v7</code> 처럼 판 태그로, 보안이 중요하면 커밋 해시(<code>@a1b2c3…</code>) 로 고정한다</li>
+</ul>
+<h2 id="디버깅">디버깅</h2>
+<table>
+<thead>
+<tr>
+<th>하고 싶은 것</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실패한 단계의 로그</td>
+<td><code>gh run view --log-failed</code></td>
+</tr>
+<tr>
+<td>더 자세한 로그</td>
+<td>저장소 시크릿 · 변수에 <code>ACTIONS_STEP_DEBUG=true</code> 를 넣고 다시 실행</td>
+</tr>
+<tr>
+<td>내 컴퓨터에서 돌려 보기</td>
+<td><code>act</code> — Docker 로 워크플로를 흉내 낸다 (<code>act -j test</code>)</td>
+</tr>
+<tr>
+<td>YAML 검사</td>
+<td><code>actionlint</code> — 키 오타 · 표현식 오류</td>
+</tr>
+</tbody>
+</table>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://docs.github.com/ko/actions/reference/workflows-and-actions/workflow-syntax">Workflow syntax</a> — 키 전부</li>
+<li><a href="https://docs.github.com/ko/actions/reference/workflows-and-actions/events-that-trigger-workflows">Events that trigger workflows</a> — 트리거 전부</li>
+<li><a href="https://docs.github.com/ko/actions/reference/workflows-and-actions/contexts">Contexts</a> — <code>github</code> · <code>secrets</code> · <code>steps</code> 의 값</li>
+<li><a href="https://github.com/rhysd/actionlint">actionlint</a> — 워크플로 검사기</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/GitHub/">GitHub</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/GitHub/" rel="tag">GitHub</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gh 명령 | istree</title><link rel="stylesheet" href="/_astro/Default.7qTbdecv.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><span class="here">프로젝트 관리</span><span class="up"> / <a href="/docs/" title="한 단계 위로">도구</a></span></p><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/" aria-current="page">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></nav><article><h1 class="page-title">gh 명령</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><ul><li><a href="/docs/tool/SCM/">개요</a></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/" aria-current="page">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ul></details><div class="content"><p>GitHub CLI(<code>gh</code>) 는 웹 화면에서 하던 일 — 저장소 만들기 · Clone, PR 만들기 · 리뷰 · Merge, 이슈, Actions 실행 결과 보기, 릴리스 — 을 터미널에서 한다. 저장소 폴더 안에서 치면 그 저장소에 걸리고, <code>-R 소유자/저장소</code> 로 다른 저장소를 고른다. 명령에 없는 일은 <code>gh api</code> 로 REST · GraphQL API 를 로그인한 채로 부른다. Homebrew(<code>brew install gh</code>) 로 설치하고 <code>gh auth login</code> 으로 로그인한다. 지금 판은 2.108 이다.</p>
+<h2 id="저장소">저장소</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh repo clone user/repo</code></td>
+<td>Clone (<code>git clone</code> 과 같지만 주소를 짧게)</td>
+</tr>
+<tr>
+<td><code>gh repo create app --private --source=. --push</code></td>
+<td>지금 폴더로 새 비공개 저장소를 만들고 올린다</td>
+</tr>
+<tr>
+<td><code>gh repo create app --public --clone</code></td>
+<td>새 공개 저장소를 만들고 Clone</td>
+</tr>
+<tr>
+<td><code>gh repo fork user/repo --clone</code></td>
+<td>포크하고 Clone — 원본은 <code>upstream</code> 리모트로</td>
+</tr>
+<tr>
+<td><code>gh repo view -w</code> · <code>gh browse</code></td>
+<td>저장소를 브라우저로</td>
+</tr>
+<tr>
+<td><code>gh browse src/app.ts:42</code></td>
+<td>그 파일의 그 줄을 브라우저로</td>
+</tr>
+<tr>
+<td><code>gh repo list user --limit 100</code></td>
+<td>저장소 목록</td>
+</tr>
+<tr>
+<td><code>gh repo sync</code></td>
+<td>포크를 원본의 최신으로</td>
+</tr>
+<tr>
+<td><code>gh repo edit --default-branch main</code> · <code>--visibility private --accept-visibility-change-consequences</code></td>
+<td>기본 브랜치 · 공개 여부 바꾸기</td>
+</tr>
+<tr>
+<td><code>gh repo archive user/old</code> · <code>gh repo delete user/old</code></td>
+<td>보관 · 지우기</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pull-request">Pull Request</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh pr create --fill</code></td>
+<td>지금 브랜치로 PR — 제목 · 본문을 커밋에서</td>
+</tr>
+<tr>
+<td><code>gh pr create -t "제목" -b "본문" -B develop -r 리뷰어 -d</code></td>
+<td>대상 브랜치 · 리뷰어 · 초안</td>
+</tr>
+<tr>
+<td><code>gh pr list</code> · <code>gh pr status</code></td>
+<td>목록 · 나와 관계된 PR</td>
+</tr>
+<tr>
+<td><code>gh pr view 12 -w</code> · <code>gh pr diff 12</code></td>
+<td>보기 · 바뀐 내용</td>
+</tr>
+<tr>
+<td><code>gh pr checkout 12</code></td>
+<td>그 PR 의 브랜치를 꺼낸다 (<code>gh co 12</code>)</td>
+</tr>
+<tr>
+<td><code>gh pr checks 12 --watch</code></td>
+<td>CI 결과를 끝날 때까지 지켜본다</td>
+</tr>
+<tr>
+<td><code>gh pr review 12 --approve</code> · <code>--request-changes -b "…"</code> · <code>--comment -b "…"</code></td>
+<td>리뷰</td>
+</tr>
+<tr>
+<td><code>gh pr merge 12 --squash --delete-branch</code></td>
+<td>Squash 로 Merge 하고 브랜치를 지운다 (<code>--merge</code> · <code>--rebase</code>)</td>
+</tr>
+<tr>
+<td><code>gh pr merge 12 --auto --squash</code></td>
+<td>검사가 통과하면 저절로 Merge</td>
+</tr>
+<tr>
+<td><code>gh pr ready 12</code> · <code>gh pr close 12</code></td>
+<td>초안 해제 · 닫기</td>
+</tr>
+</tbody>
+</table>
+<h2 id="이슈">이슈</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh issue create -t "제목" -b "본문" -l bug -a @me</code></td>
+<td>만들기 — 라벨 · 담당자</td>
+</tr>
+<tr>
+<td><code>gh issue list -l bug -s open</code> · <code>gh issue list --search "timeout"</code></td>
+<td>목록 · 검색</td>
+</tr>
+<tr>
+<td><code>gh issue view 34 --comments</code></td>
+<td>보기</td>
+</tr>
+<tr>
+<td><code>gh issue comment 34 -b "확인했습니다"</code></td>
+<td>댓글</td>
+</tr>
+<tr>
+<td><code>gh issue close 34 -r completed</code> · <code>gh issue reopen 34</code></td>
+<td>닫기 · 다시 열기</td>
+</tr>
+<tr>
+<td><code>gh issue develop 34 -c</code></td>
+<td>이슈에 이어진 브랜치를 만들고 꺼낸다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>PR 본문에 <code>Fixes #34</code> 를 쓰면 PR 이 Merge 될 때 이슈가 닫힌다</li>
+</ul>
+<h2 id="actions">Actions</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh run list</code> · <code>gh run list -w deploy.yml</code></td>
+<td>최근 실행 · 그 워크플로의 실행</td>
+</tr>
+<tr>
+<td><code>gh run watch</code></td>
+<td>돌고 있는 실행을 끝날 때까지 지켜본다</td>
+</tr>
+<tr>
+<td><code>gh run view 123 --log-failed</code></td>
+<td>실패한 단계의 로그만</td>
+</tr>
+<tr>
+<td><code>gh run rerun 123 --failed</code></td>
+<td>실패한 잡만 다시</td>
+</tr>
+<tr>
+<td><code>gh run download 123</code></td>
+<td>실행이 남긴 아티팩트 받기</td>
+</tr>
+<tr>
+<td><code>gh workflow list</code> · <code>gh workflow run deploy.yml -f force=true</code></td>
+<td>워크플로 목록 · 수동 실행(<code>workflow_dispatch</code>) 과 입력</td>
+</tr>
+<tr>
+<td><code>gh workflow disable deploy.yml</code></td>
+<td>워크플로 끄기</td>
+</tr>
+<tr>
+<td><code>gh secret set PAT &lt; token.txt</code> · <code>gh secret list</code></td>
+<td>저장소 시크릿 넣기 · 목록</td>
+</tr>
+<tr>
+<td><code>gh variable set NODE_VERSION --body 24</code></td>
+<td>저장소 변수</td>
+</tr>
+<tr>
+<td><code>gh cache list</code> · <code>gh cache delete --all</code></td>
+<td>Actions 캐시</td>
+</tr>
+</tbody>
+</table>
+<h2 id="릴리스">릴리스</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh release create v1.2.0 --generate-notes</code></td>
+<td>태그 · 릴리스를 만들고 PR 목록으로 설명을 채운다</td>
+</tr>
+<tr>
+<td><code>gh release create v1.2.0 dist/*.zip -t "1.2.0" -F CHANGELOG.md</code></td>
+<td>파일을 올리고 제목 · 설명을 파일에서</td>
+</tr>
+<tr>
+<td><code>gh release list</code> · <code>gh release view v1.2.0</code></td>
+<td>목록 · 보기</td>
+</tr>
+<tr>
+<td><code>gh release download v1.2.0 -p "*.dmg"</code></td>
+<td>올린 파일 받기</td>
+</tr>
+<tr>
+<td><code>gh release upload v1.2.0 extra.zip --clobber</code></td>
+<td>파일 더하기 · 덮어쓰기</td>
+</tr>
+</tbody>
+</table>
+<h2 id="api">api</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh">gh api user <span class="token parameter variable">--jq</span> .login
+gh api repos/<span class="token punctuation">{</span>owner<span class="token punctuation">}</span>/<span class="token punctuation">{</span>repo<span class="token punctuation">}</span>/releases/latest <span class="token parameter variable">--jq</span> .tag_name
+gh api <span class="token parameter variable">-X</span> PATCH repos/<span class="token punctuation">{</span>owner<span class="token punctuation">}</span>/<span class="token punctuation">{</span>repo<span class="token punctuation">}</span> <span class="token parameter variable">-f</span> <span class="token assign-left variable">description</span><span class="token operator">=</span><span class="token string">"새 설명"</span>
+gh api <span class="token parameter variable">--paginate</span> <span class="token string">"users/ibm/repos?per_page=100"</span> <span class="token parameter variable">--jq</span> <span class="token string">'.[].name'</span>
+gh api graphql <span class="token parameter variable">-f</span> <span class="token assign-left variable">query</span><span class="token operator">=</span><span class="token string">'query { viewer { login } }'</span></code></pre>
+<ul>
+<li><code>{owner}</code> · <code>{repo}</code> 는 지금 폴더 저장소의 값으로 바뀐다</li>
+<li><code>-f</code> 는 글자, <code>-F</code> 는 숫자 · 참거짓 · <code>@파일</code> 로 값을 넘긴다</li>
+<li><code>--jq</code> 로 JSON 에서 필요한 값만 뽑는다 (<code>jq</code> 를 따로 깔지 않아도 된다)</li>
+</ul>
+<h2 id="설정--별명--확장">설정 · 별명 · 확장</h2>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gh config set editor vim</code> · <code>gh config set git_protocol ssh</code></td>
+<td>편집기 · Clone 할 때 쓸 방식</td>
+</tr>
+<tr>
+<td><code>gh alias set prs 'pr list --author @me'</code></td>
+<td>별명 — <code>gh prs</code></td>
+</tr>
+<tr>
+<td><code>gh extension install dlvhdr/gh-dash</code></td>
+<td>확장 설치 (PR · 이슈 대시보드)</td>
+</tr>
+<tr>
+<td><code>gh search repos "astro theme" --sort stars</code></td>
+<td>저장소 검색</td>
+</tr>
+<tr>
+<td><code>gh status</code></td>
+<td>내게 걸린 이슈 · PR · 멘션</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>명령마다 <code>--json 필드 --jq 식</code> 으로 결과를 JSON 으로 받는다: <code>gh pr list --json number,title --jq '.[].title'</code></li>
+<li><code>GH_REPO=user/repo</code> 환경 변수로 저장소를 고정한다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://cli.github.com/manual/">GitHub CLI manual</a> — 명령 · 옵션 전부</li>
+<li><a href="https://cli.github.com/manual/gh_api">gh api</a> — API 부르기 · 페이지 넘기기</li>
+<li><a href="https://docs.github.com/ko/rest">GitHub REST API</a> — <code>gh api</code> 로 부를 주소</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/GitHub/">GitHub</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/GitHub/" rel="tag">GitHub</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-19T07:15:14.000Z">2026-12-19</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>
