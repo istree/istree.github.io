@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>알림과 에이전트 | istree</title><link rel="stylesheet" href="/_astro/Default.rmuPYPOg.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><a class="here" href="/docs/tool/Mac/">Mac</a><span class="up"> / <a href="/docs/tool/" title="한 단계 위로">도구</a></span></p><ul><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/Mac/Hammerspoon/">Hammerspoon</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/Mac/Hammerspoon/시작하기/">시작하기</a></li><li><a href="/docs/tool/Mac/Hammerspoon/키-바꾸기/">키 바꾸기</a></li><li><a href="/docs/tool/Mac/Hammerspoon/입력기-전환/">입력기 전환</a></li><li><a href="/docs/tool/Mac/Hammerspoon/원격-데스크톱/">원격 데스크톱</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/Mac/cmux/">cmux</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/Mac/cmux/시작하기/">시작하기</a></li><li><a href="/docs/tool/Mac/cmux/단축키/">단축키</a></li><li><a href="/docs/tool/Mac/cmux/설정/">설정</a></li><li><a href="/docs/tool/Mac/cmux/알림과-에이전트/" aria-current="page">알림과 에이전트</a></li><li><a href="/docs/tool/Mac/cmux/CLI와-자동화/">CLI와 자동화</a></li></ul></details></li></ul></nav><article><h1 class="page-title">알림과 에이전트</h1><details class="sidebar-m"><summary>목록 · Mac</summary><p class="sidebar-title"><a class="here" href="/docs/tool/Mac/">Mac</a></p><ul><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/Mac/Hammerspoon/">Hammerspoon</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/Mac/Hammerspoon/시작하기/">시작하기</a></li><li><a href="/docs/tool/Mac/Hammerspoon/키-바꾸기/">키 바꾸기</a></li><li><a href="/docs/tool/Mac/Hammerspoon/입력기-전환/">입력기 전환</a></li><li><a href="/docs/tool/Mac/Hammerspoon/원격-데스크톱/">원격 데스크톱</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/Mac/cmux/">cmux</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/Mac/cmux/시작하기/">시작하기</a></li><li><a href="/docs/tool/Mac/cmux/단축키/">단축키</a></li><li><a href="/docs/tool/Mac/cmux/설정/">설정</a></li><li><a href="/docs/tool/Mac/cmux/알림과-에이전트/" aria-current="page">알림과 에이전트</a></li><li><a href="/docs/tool/Mac/cmux/CLI와-자동화/">CLI와 자동화</a></li></ul></details></li></ul></details><div class="content"><p>cmux 는 터미널에서 도는 AI 코딩 에이전트가 일을 마치거나 승인을 기다릴 때 알림으로 알려 준다. 알림은 알림 창에 쌓이고, 그 워크스페이스 줄에 읽지 않음 표시가 붙고, cmux 를 보고 있지 않으면 macOS 알림도 뜬다. Claude Code 는 cmux 안에서 실행하면 cmux 가 감싼 <code>claude</code> 가 훅을 저절로 넣고, Codex · Gemini 같은 다른 에이전트는 <code>cmux hooks setup</code> 으로 훅을 깐다. 훅이 에이전트의 대화 ID 를 남겨 두므로, 앱을 껐다 켜도 각 칸의 에이전트가 대화를 이어 간다. 스크립트도 <code>cmux notify</code> 나 터미널 이스케이프 코드로 알림을 보낼 수 있다.</p>
+<h2 id="알림이-지나는-길">알림이 지나는 길</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>보이는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>받음</td>
+<td>알림 창에 쌓이고, macOS 알림이 뜬다</td>
+</tr>
+<tr>
+<td>읽지 않음</td>
+<td>그 워크스페이스 줄에 숫자 표시 · 칸 테두리가 반짝인다</td>
+</tr>
+<tr>
+<td>읽음</td>
+<td>그 워크스페이스를 보면 지워진다</td>
+</tr>
+<tr>
+<td>지움</td>
+<td>알림 창에서 없앤다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>cmux 창을 보고 있거나, 알림을 보낸 워크스페이스를 보고 있거나, 알림 창이 열려 있으면 macOS 알림은 뜨지 않는다</li>
+<li>⌘I 로 알림 창을 열고, ⌘⇧U 로 가장 최근의 읽지 않은 알림이 있는 워크스페이스로 간다</li>
+<li>알림이 온 워크스페이스는 사이드바 위로 올라간다. 순서를 고정하려면 <code>cmux.json</code> 에 <code>"app": { "reorderOnNotification": false }</code></li>
+</ul>
+<h2 id="알림-보내기">알림 보내기</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh">cmux notify <span class="token parameter variable">--title</span> <span class="token string">"빌드"</span> <span class="token parameter variable">--body</span> <span class="token string">"끝났습니다"</span>
+cmux notify <span class="token parameter variable">--title</span> <span class="token string">"배포"</span> <span class="token parameter variable">--subtitle</span> <span class="token string">"staging"</span> <span class="token parameter variable">--body</span> <span class="token string">"승인 필요"</span> <span class="token parameter variable">--desktop</span> <span class="token boolean">false</span>
+<span class="token function">make</span> <span class="token builtin class-name">test</span><span class="token punctuation">;</span> cmux notify <span class="token parameter variable">--title</span> <span class="token string">"시험"</span> <span class="token parameter variable">--body</span> <span class="token string">"종료 코드 <span class="token variable">$?</span>"</span></code></pre>
+<table>
+<thead>
+<tr>
+<th>옵션</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--title</code> · <code>--subtitle</code> · <code>--body</code></td>
+<td>제목 · 부제 · 본문</td>
+</tr>
+<tr>
+<td><code>--desktop false</code></td>
+<td>macOS 알림은 띄우지 않고 알림 창 · 표시만</td>
+</tr>
+<tr>
+<td><code>--workspace</code> · <code>--surface</code></td>
+<td>다른 워크스페이스 · 서피스 이름으로</td>
+</tr>
+<tr>
+<td><code>--clear</code></td>
+<td>그 대상의 알림을 지운다</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token comment"># cmux 명령이 없는 곳(ssh 너머 · 컨테이너) 에서도 되는 이스케이프 코드</span>
+<span class="token builtin class-name">printf</span> <span class="token string">'\e]777;notify;빌드;끝났습니다\a'</span></code></pre>
+<h2 id="알림-때-명령-돌리기">알림 때 명령 돌리기</h2>
+<p>설정 › App › Notification Command, 또는 <code>cmux.json</code> 의 <code>notifications.command</code> 에 셸 명령을 적으면 알림마다 <code>/bin/sh -c</code> 로 돈다.</p>
+<table>
+<thead>
+<tr>
+<th>환경 변수</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CMUX_NOTIFICATION_TITLE</code></td>
+<td>제목 (대개 워크스페이스 이름)</td>
+</tr>
+<tr>
+<td><code>CMUX_NOTIFICATION_SUBTITLE</code></td>
+<td>부제</td>
+</tr>
+<tr>
+<td><code>CMUX_NOTIFICATION_BODY</code></td>
+<td>본문</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-sh" data-language="sh"><code class="language-sh">say <span class="token string">"<span class="token variable">$CMUX_NOTIFICATION_TITLE</span>"</span>                                              <span class="token comment"># 읽어 주기</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"<span class="token variable">$CMUX_NOTIFICATION_TITLE</span>: <span class="token variable">$CMUX_NOTIFICATION_BODY</span>"</span> <span class="token operator">&gt;&gt;</span> ~/notify.log    <span class="token comment"># 기록</span></code></pre>
+<ul>
+<li>텔레그램처럼 다른 곳으로 알림을 넘기는 스크립트도 여기에 건다</li>
+<li>알림을 거르거나 소리 · 반짝임을 끄는 더 세밀한 조정은 <code>notifications.hooks</code> 에 JSON 을 주고받는 훅으로 한다</li>
+</ul>
+<h2 id="에이전트-연동">에이전트 연동</h2>
+<table>
+<thead>
+<tr>
+<th>에이전트</th>
+<th>연동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>cmux 안에서 <code>claude</code> 를 실행하면 cmux 가 감싼 실행 파일이 훅을 넣는다 — 따로 할 것이 없다</td>
+</tr>
+<tr>
+<td>Codex · Gemini · OpenCode · Cursor CLI · Copilot …</td>
+<td><code>cmux hooks setup</code> (PATH 에 있는 것 모두) · <code>cmux hooks setup codex</code> (하나)</td>
+</tr>
+<tr>
+<td>지우기</td>
+<td><code>cmux hooks uninstall</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Claude Code 연동은 설정 화면에서 끌 수 있다. 끄면 알림 · 대화 이어 가기가 되지 않는다</li>
+<li>감싼 <code>claude</code> 는 자기 <code>--settings</code> 를 넣어 실행한다. <code>claude --settings</code> 를 따로 주는 스크립트는 부딪히지 않는지 본다</li>
+</ul>
+<h2 id="세션-복원">세션 복원</h2>
+<table>
+<thead>
+<tr>
+<th>다시 여는 것</th>
+<th>다시 열지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>창 · 워크스페이스 · 칸 배치, 작업 폴더, 스크롤백(되는 만큼), 브라우저 주소 · 기록, 에이전트 대화</td>
+<td>실행 중이던 프로세스 — vim · tmux · 셸은 빈 터미널로 다시 열린다</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>에이전트</th>
+<th>이어 가는 명령</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>claude --resume &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>codex resume &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td><code>gemini --resume &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>opencode --session &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>Cursor CLI</td>
+<td><code>cursor-agent --resume &lt;id&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>앱을 다시 열면 칸마다 저장된 대화 ID 로 위 명령을 한 번 실행한다. 에이전트는 띄우지 않고 칸만 되살리려면 <code>"terminal": { "autoResumeAgentSessions": false }</code></li>
+<li>지난번 배치를 다시 적용하려면 ⌘⇧O · History › Restore Previous App Launch · <code>cmux restore-session</code></li>
+<li>저장 위치는 <code>~/Library/Application Support/cmux/session-com.cmuxterm.app.json</code> 이다</li>
+</ul>
+<h2 id="에이전트끼리-메시지">에이전트끼리 메시지</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh">cmux agent message 총괄 <span class="token string">"빌드가 끝났습니다. 확인해 주세요."</span>
+cmux agent message workspace:2 <span class="token parameter variable">--from</span> 정리 <span class="token string">"PR #12 를 올렸습니다"</span>
+cmux agent inbox</code></pre>
+<ul>
+<li>상대 터미널에 글자를 쳐 넣지 않고 그 에이전트의 훅으로 전한다. 쉬고 있는 Claude Code 는 깨어나 읽고, 일하는 중이면 다음 단계에서 읽는다</li>
+<li>대상은 워크스페이스 이름(앞부분만 써도 하나로 정해지면 된다) · <code>workspace:2</code> · <code>surface:5</code> 다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://cmux.com/ko/docs/notifications">알림</a> — 알림 창 · 명령 · 훅 · 이스케이프 코드</li>
+<li><a href="https://cmux.com/ko/docs/session-restore">세션 복원</a> — 다시 여는 것 · 에이전트별 명령</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/tool/">도구</a></li><li><a href="/docs/tool/Mac/">Mac</a></li><li><a href="/docs/tool/Mac/cmux/">cmux</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/cmux/" rel="tag">cmux</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-20T04:31:04.000Z">2026-12-20</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

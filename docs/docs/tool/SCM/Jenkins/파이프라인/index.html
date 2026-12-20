@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>파이프라인 | istree</title><link rel="stylesheet" href="/_astro/Default.rmuPYPOg.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><a class="here" href="/docs/tool/SCM/">프로젝트 관리</a><span class="up"> / <a href="/docs/tool/" title="한 단계 위로">도구</a></span></p><ul><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Gitea/">Gitea</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Gitea/설치/">설치</a></li><li><a href="/docs/tool/SCM/Gitea/저장소와-사용자/">저장소와 사용자</a></li><li><a href="/docs/tool/SCM/Gitea/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/Gitea/백업과-업그레이드/">백업과 업그레이드</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Jenkins/">Jenkins</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Jenkins/설치/">설치</a></li><li><a href="/docs/tool/SCM/Jenkins/작업/">작업</a></li><li><a href="/docs/tool/SCM/Jenkins/파이프라인/" aria-current="page">파이프라인</a></li><li><a href="/docs/tool/SCM/Jenkins/이미지와-에이전트/">이미지와 에이전트</a></li><li><a href="/docs/tool/SCM/Jenkins/관리/">관리</a></li></ul></details></li></ul></nav><article><h1 class="page-title">파이프라인</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><p class="sidebar-title"><a class="here" href="/docs/tool/SCM/">프로젝트 관리</a></p><ul><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Gitea/">Gitea</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Gitea/설치/">설치</a></li><li><a href="/docs/tool/SCM/Gitea/저장소와-사용자/">저장소와 사용자</a></li><li><a href="/docs/tool/SCM/Gitea/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/Gitea/백업과-업그레이드/">백업과 업그레이드</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Jenkins/">Jenkins</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Jenkins/설치/">설치</a></li><li><a href="/docs/tool/SCM/Jenkins/작업/">작업</a></li><li><a href="/docs/tool/SCM/Jenkins/파이프라인/" aria-current="page">파이프라인</a></li><li><a href="/docs/tool/SCM/Jenkins/이미지와-에이전트/">이미지와 에이전트</a></li><li><a href="/docs/tool/SCM/Jenkins/관리/">관리</a></li></ul></details></li></ul></details><div class="content"><p>Pipeline 은 빌드 단계를 저장소의 <code>Jenkinsfile</code> 에 Groovy 문법으로 적는 Jenkins 작업이다. 화면에서 항목을 채우는 Freestyle 과 달리 빌드 방법이 코드와 함께 버전 관리되고, 단계(stage) 마다 걸린 시간 · 결과가 따로 보인다. 문법은 정해진 틀에 채우는 선언형(Declarative, <code>pipeline { … }</code>) 과 Groovy 코드를 그대로 쓰는 스크립트형(<code>node { … }</code>) 이 있고, 대부분 선언형으로 쓴다. 작업 하나에 브랜치 하나를 거는 Pipeline 작업과, 저장소의 브랜치 · PR 마다 작업을 저절로 만드는 Multibranch Pipeline 이 있다.</p>
+<h2 id="jenkinsfile">Jenkinsfile</h2>
+<pre class="language-groovy" data-language="groovy"><code class="language-groovy">pipeline <span class="token punctuation">{</span>
+    agent <span class="token punctuation">{</span>
+        docker <span class="token punctuation">{</span> image <span class="token string">'node:24-bookworm'</span> <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    options <span class="token punctuation">{</span>
+        <span class="token function">timeout</span><span class="token punctuation">(</span>time<span class="token punctuation">:</span> <span class="token number">20</span><span class="token punctuation">,</span> unit<span class="token punctuation">:</span> <span class="token string">'MINUTES'</span><span class="token punctuation">)</span>
+        <span class="token function">timestamps</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token function">buildDiscarder</span><span class="token punctuation">(</span><span class="token function">logRotator</span><span class="token punctuation">(</span>numToKeepStr<span class="token punctuation">:</span> <span class="token string">'20'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">disableConcurrentBuilds</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    triggers <span class="token punctuation">{</span>
+        <span class="token function">pollSCM</span><span class="token punctuation">(</span><span class="token string">''</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    parameters <span class="token punctuation">{</span>
+        <span class="token function">booleanParam</span><span class="token punctuation">(</span>name<span class="token punctuation">:</span> <span class="token string">'DEPLOY'</span><span class="token punctuation">,</span> defaultValue<span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span> description<span class="token punctuation">:</span> <span class="token string">'배포까지'</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    environment <span class="token punctuation">{</span>
+        CI <span class="token operator">=</span> <span class="token string">'true'</span>
+    <span class="token punctuation">}</span>
+    stages <span class="token punctuation">{</span>
+        <span class="token function">stage</span><span class="token punctuation">(</span><span class="token string">'Build'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            steps <span class="token punctuation">{</span>
+                sh <span class="token string">'npm ci'</span>
+                sh <span class="token string">'npm run build'</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        <span class="token function">stage</span><span class="token punctuation">(</span><span class="token string">'Test'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            steps <span class="token punctuation">{</span>
+                sh <span class="token string">'npm test'</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        <span class="token function">stage</span><span class="token punctuation">(</span><span class="token string">'Deploy'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            when <span class="token punctuation">{</span>
+                allOf <span class="token punctuation">{</span>
+                    expression <span class="token punctuation">{</span> env<span class="token punctuation">.</span>GIT_BRANCH <span class="token operator">==</span> <span class="token string">'origin/main'</span> <span class="token punctuation">}</span>
+                    expression <span class="token punctuation">{</span> params<span class="token punctuation">.</span>DEPLOY <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span>
+            steps <span class="token punctuation">{</span>
+                <span class="token function">withCredentials</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token function">usernamePassword</span><span class="token punctuation">(</span>credentialsId<span class="token punctuation">:</span> <span class="token string">'deploy'</span><span class="token punctuation">,</span> usernameVariable<span class="token punctuation">:</span> <span class="token string">'U'</span><span class="token punctuation">,</span> passwordVariable<span class="token punctuation">:</span> <span class="token string">'P'</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    sh <span class="token string">'./deploy.sh'</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    post <span class="token punctuation">{</span>
+        success <span class="token punctuation">{</span>
+            archiveArtifacts artifacts<span class="token punctuation">:</span> <span class="token string">'dist/**'</span><span class="token punctuation">,</span> fingerprint<span class="token punctuation">:</span> <span class="token boolean">true</span>
+        <span class="token punctuation">}</span>
+        failure <span class="token punctuation">{</span>
+            mail to<span class="token punctuation">:</span> <span class="token string">'team@example.com'</span><span class="token punctuation">,</span> subject<span class="token punctuation">:</span> <span class="token interpolation-string"><span class="token string">"실패: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token expression">env<span class="token punctuation">.</span>JOB_NAME</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token string"> #</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token expression">env<span class="token punctuation">.</span>BUILD_NUMBER</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">,</span> body<span class="token punctuation">:</span> env<span class="token punctuation">.</span>BUILD_URL
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<h2 id="절">절</h2>
+<table>
+<thead>
+<tr>
+<th>절</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent</code></td>
+<td>어디서 돌지 — <code>any</code> · <code>none</code> · <code>{ label 'linux' }</code> · <code>{ docker { image '…' } }</code> · <code>{ dockerfile true }</code></td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td><code>timeout</code> · <code>timestamps()</code> · <code>buildDiscarder</code> · <code>disableConcurrentBuilds()</code> · <code>retry(3)</code></td>
+</tr>
+<tr>
+<td><code>triggers</code></td>
+<td><code>cron('H 2 * * *')</code> · <code>pollSCM('H/15 * * * *')</code> · <code>upstream(upstreamProjects: '작업이름')</code></td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td><code>string</code> · <code>booleanParam</code> · <code>choice(name: 'ENV', choices: ['dev', 'prod'])</code> — <code>params.이름</code> 으로 읽는다</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>환경 변수 — <code>TOKEN = credentials('id')</code> 로 자격 증명도</td>
+</tr>
+<tr>
+<td><code>stages</code> › <code>stage('이름')</code> › <code>steps</code></td>
+<td>단계와 그 안의 명령</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>단계를 돌릴 조건</td>
+</tr>
+<tr>
+<td><code>parallel</code></td>
+<td><code>stage</code> 안에 <code>stage</code> 여럿을 함께 돌린다</td>
+</tr>
+<tr>
+<td><code>post</code></td>
+<td>끝난 뒤 — <code>always</code> · <code>success</code> · <code>failure</code> · <code>unstable</code> · <code>changed</code> · <code>cleanup</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>triggers</code> · <code>parameters</code> 는 Jenkinsfile 을 한 번 돌려야 작업 설정에 들어간다. 처음 한 번은 Build Now 로 돌린다</li>
+<li>단계 하나에만 다른 에이전트를 쓰려면 그 <code>stage</code> 안에 <code>agent</code> 를 둔다</li>
+</ul>
+<h2 id="when">when</h2>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>참일 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>branch 'main'</code></td>
+<td>브랜치가 <code>main</code> — Multibranch 에서만 (<code>BRANCH_NAME</code> 이 있을 때)</td>
+</tr>
+<tr>
+<td><code>expression { env.GIT_BRANCH == 'origin/main' }</code></td>
+<td>일반 Pipeline 작업에서 브랜치 고르기</td>
+</tr>
+<tr>
+<td><code>expression { params.DEPLOY }</code></td>
+<td>매개변수가 참</td>
+</tr>
+<tr>
+<td><code>changeRequest()</code></td>
+<td>PR 빌드 — Multibranch</td>
+</tr>
+<tr>
+<td><code>tag 'v*'</code></td>
+<td>태그 빌드 — Multibranch</td>
+</tr>
+<tr>
+<td><code>changeset 'src/**'</code></td>
+<td>그 파일이 바뀌었다</td>
+</tr>
+<tr>
+<td><code>allOf { … }</code> · <code>anyOf { … }</code> · <code>not { … }</code></td>
+<td>조건 묶기</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>일반 Pipeline 작업에서는 <code>BRANCH_NAME</code> 이 없어 <code>branch 'main'</code> 이 늘 거짓이다. 로그에 <code>Stage "Deploy" skipped due to when conditional</code> 만 남는다</li>
+</ul>
+<h2 id="자주-쓰는-단계">자주 쓰는 단계</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sh 'make'</code> · <code>sh(script: 'git rev-parse HEAD', returnStdout: true).trim()</code></td>
+<td>셸 실행 · 출력 받기</td>
+</tr>
+<tr>
+<td><code>echo "…"</code></td>
+<td>로그에 쓰기</td>
+</tr>
+<tr>
+<td><code>checkout scm</code></td>
+<td>Jenkinsfile 이 있던 저장소를 받는다 (선언형은 저절로 한다)</td>
+</tr>
+<tr>
+<td><code>git url: '…', branch: 'main', credentialsId: 'id'</code></td>
+<td>다른 저장소 받기</td>
+</tr>
+<tr>
+<td><code>withCredentials([string(credentialsId: 'id', variable: 'TOKEN')])</code></td>
+<td>자격 증명을 그 블록 안에서만 환경 변수로</td>
+</tr>
+<tr>
+<td><code>archiveArtifacts 'dist/**'</code></td>
+<td>결과물 보관</td>
+</tr>
+<tr>
+<td><code>junit 'reports/*.xml'</code></td>
+<td>시험 결과 — 실패한 시험이 있으면 빌드가 unstable</td>
+</tr>
+<tr>
+<td><code>stash name: 'out', includes: 'dist/**'</code> · <code>unstash 'out'</code></td>
+<td>단계 · 에이전트 사이에 파일 넘기기</td>
+</tr>
+<tr>
+<td><code>dir('sub') { … }</code></td>
+<td>하위 폴더에서</td>
+</tr>
+<tr>
+<td><code>retry(3) { … }</code> · <code>timeout(5) { … }</code></td>
+<td>다시 해 보기 · 시간 제한</td>
+</tr>
+<tr>
+<td><code>input message: '배포할까요?'</code></td>
+<td>사람이 누를 때까지 기다린다</td>
+</tr>
+<tr>
+<td><code>script { … }</code></td>
+<td>선언형 안에서 Groovy 코드 (<code>def</code> · <code>if</code> · <code>for</code>)</td>
+</tr>
+<tr>
+<td><code>cleanWs()</code></td>
+<td>작업 공간 지우기 — <code>post { cleanup { … } }</code> 에 둔다</td>
+</tr>
+<tr>
+<td><code>error '멈춤'</code> · <code>catchError { … }</code></td>
+<td>실패로 멈추기 · 실패해도 계속</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>작업 화면의 Pipeline Syntax 에서 단계를 고르고 값을 채우면 그 코드를 만들어 준다</li>
+<li>비밀 값은 <code>sh '… $TOKEN'</code> 처럼 작은따옴표로 셸에 넘긴다. <code>"${TOKEN}"</code> 처럼 Groovy 가 끼워 넣으면 명령줄에 값이 남는다고 경고한다</li>
+</ul>
+<h2 id="자격-증명-넣기">자격 증명 넣기</h2>
+<pre class="language-groovy" data-language="groovy"><code class="language-groovy">environment <span class="token punctuation">{</span>
+    GITEA <span class="token operator">=</span> <span class="token function">credentials</span><span class="token punctuation">(</span><span class="token string">'gitea'</span><span class="token punctuation">)</span>      <span class="token comment">// Username with password</span>
+<span class="token punctuation">}</span>
+steps <span class="token punctuation">{</span>
+    sh <span class="token string">'curl -u "$GITEA_USR:$GITEA_PSW" https://git.example.com/api/v1/user'</span>
+<span class="token punctuation">}</span></code></pre>
+<table>
+<thead>
+<tr>
+<th>자격 증명 종류</th>
+<th><code>credentials('id')</code> 가 만드는 변수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Username with password</td>
+<td><code>이름</code> (<code>사용자:비밀번호</code>) · <code>이름_USR</code> · <code>이름_PSW</code></td>
+</tr>
+<tr>
+<td>Secret text</td>
+<td><code>이름</code></td>
+</tr>
+<tr>
+<td>Secret file</td>
+<td><code>이름</code> — 임시 파일의 경로</td>
+</tr>
+<tr>
+<td>SSH Username with private key</td>
+<td><code>이름</code> (키 파일 경로) · <code>이름_USR</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>로그에 값이 찍히면 <code>****</code> 로 가려진다</li>
+</ul>
+<h2 id="작업-만들기">작업 만들기</h2>
+<table>
+<thead>
+<tr>
+<th>작업 종류</th>
+<th>설정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipeline</td>
+<td>New Item › Pipeline › Definition: Pipeline script from SCM › Git 저장소 · 브랜치 · Script Path <code>Jenkinsfile</code></td>
+</tr>
+<tr>
+<td>Pipeline (시험용)</td>
+<td>Definition: Pipeline script — 화면에 바로 적는다</td>
+</tr>
+<tr>
+<td>Multibranch Pipeline</td>
+<td>New Item › Multibranch Pipeline › Branch Sources 에 저장소 — <code>Jenkinsfile</code> 이 있는 브랜치마다 작업이 생긴다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Lightweight checkout 을 켜면 저장소 전체를 받지 않고 <code>Jenkinsfile</code> 만 읽는다</li>
+<li>빌드 화면의 Replay 로 <code>Jenkinsfile</code> 을 고쳐 한 번 돌려 볼 수 있다. 커밋하지 않고 시험할 때 쓴다</li>
+<li>빌드 화면의 Restart from Stage 로 실패한 단계부터 다시 돌린다</li>
+<li>빌드 화면의 Pipeline Overview 가 단계마다 걸린 시간 · 로그를 보인다 (Pipeline Graph View 플러그인)</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://www.jenkins.io/doc/book/pipeline/syntax/">Pipeline Syntax</a> — 절 · <code>when</code> · <code>post</code> 전부</li>
+<li><a href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/">Using a Jenkinsfile</a> — 자격 증명 · 환경 변수 · 매개변수</li>
+<li><a href="https://www.jenkins.io/doc/pipeline/steps/">Pipeline Steps Reference</a> — 단계 전부</li>
+<li><a href="https://www.jenkins.io/doc/book/pipeline/multibranch/">Branches and Pull Requests</a> — Multibranch Pipeline</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/tool/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Jenkins/" rel="tag">Jenkins</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-20T02:22:19.000Z">2026-12-20</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

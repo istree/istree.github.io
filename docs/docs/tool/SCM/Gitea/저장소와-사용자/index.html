@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>저장소와 사용자 | istree</title><link rel="stylesheet" href="/_astro/Default.rmuPYPOg.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><a class="here" href="/docs/tool/SCM/">프로젝트 관리</a><span class="up"> / <a href="/docs/tool/" title="한 단계 위로">도구</a></span></p><ul><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Gitea/">Gitea</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Gitea/설치/">설치</a></li><li><a href="/docs/tool/SCM/Gitea/저장소와-사용자/" aria-current="page">저장소와 사용자</a></li><li><a href="/docs/tool/SCM/Gitea/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/Gitea/백업과-업그레이드/">백업과 업그레이드</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Jenkins/">Jenkins</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Jenkins/설치/">설치</a></li><li><a href="/docs/tool/SCM/Jenkins/작업/">작업</a></li><li><a href="/docs/tool/SCM/Jenkins/파이프라인/">파이프라인</a></li><li><a href="/docs/tool/SCM/Jenkins/이미지와-에이전트/">이미지와 에이전트</a></li><li><a href="/docs/tool/SCM/Jenkins/관리/">관리</a></li></ul></details></li></ul></nav><article><h1 class="page-title">저장소와 사용자</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><p class="sidebar-title"><a class="here" href="/docs/tool/SCM/">프로젝트 관리</a></p><ul><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Gitea/">Gitea</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Gitea/설치/">설치</a></li><li><a href="/docs/tool/SCM/Gitea/저장소와-사용자/" aria-current="page">저장소와 사용자</a></li><li><a href="/docs/tool/SCM/Gitea/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/Gitea/백업과-업그레이드/">백업과 업그레이드</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Jenkins/">Jenkins</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Jenkins/설치/">설치</a></li><li><a href="/docs/tool/SCM/Jenkins/작업/">작업</a></li><li><a href="/docs/tool/SCM/Jenkins/파이프라인/">파이프라인</a></li><li><a href="/docs/tool/SCM/Jenkins/이미지와-에이전트/">이미지와 에이전트</a></li><li><a href="/docs/tool/SCM/Jenkins/관리/">관리</a></li></ul></details></li></ul></details><div class="content"><p>Gitea 의 계정은 사용자와 조직으로 나뉜다. 저장소는 사용자나 조직 아래에 있고, 조직은 팀마다 저장소 권한(읽기 · 쓰기 · 관리) 을 준다. 사이트 관리자는 Site Administration 화면이나 컨테이너 안의 <code>gitea admin</code> 명령으로 사용자를 만들고 고친다. 다른 서버의 저장소는 이전(Migrate) 으로 한 번 가져오거나 미러로 주기마다 따라가게 하고, Push 같은 일이 일어날 때 바깥 주소로 알리는 것은 웹훅이 한다. 명령줄에서는 <code>tea</code> 가 이슈 · PR · 릴리스 · 저장소를 다룬다.</p>
+<h2 id="사용자-관리-gitea-admin">사용자 관리 (gitea admin)</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token function">docker</span> <span class="token builtin class-name">exec</span> <span class="token parameter variable">-u</span> <span class="token function">git</span> gitea gitea admin user list</code></pre>
+<table>
+<thead>
+<tr>
+<th>명령 (<code>gitea admin user …</code>)</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create --username u --email e --password p</code></td>
+<td>사용자 만들기 — <code>--admin</code> 관리자, <code>--must-change-password=false</code> 첫 로그인에 비밀번호를 바꾸게 하지 않는다</td>
+</tr>
+<tr>
+<td><code>list</code> · <code>list --admin</code></td>
+<td>사용자 목록 · 관리자만</td>
+</tr>
+<tr>
+<td><code>change-password -u u -p 새비밀번호</code></td>
+<td>비밀번호 바꾸기 — 관리자가 비밀번호를 잊었을 때</td>
+</tr>
+<tr>
+<td><code>disable-2fa --username u</code></td>
+<td>2단계 인증 끄기 — 인증 앱을 잃었을 때</td>
+</tr>
+<tr>
+<td><code>generate-access-token --username u --token-name ci --scopes all --raw</code></td>
+<td>접근 토큰 만들기 — 토큰만 출력한다</td>
+</tr>
+<tr>
+<td><code>must-change-password --all</code></td>
+<td>모든 사용자가 다음 로그인에 비밀번호를 바꾸게</td>
+</tr>
+<tr>
+<td><code>delete --username u</code></td>
+<td>지우기 — <code>--purge</code> 는 그 사람의 저장소 · 조직까지</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>컨테이너 안에서는 <code>-u git</code> 으로 실행한다. root 로 실행하면 <code>Gitea is not supposed to be run as root</code> 로 멈춘다</li>
+<li>화면은 오른쪽 위 프로필 › Site Administration › User Accounts 다</li>
+</ul>
+<h2 id="조직과-팀">조직과 팀</h2>
+<table>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>화면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조직 만들기</td>
+<td>오른쪽 위 <code>+</code> › New Organization</td>
+</tr>
+<tr>
+<td>팀 만들기 · 권한</td>
+<td>조직 › Teams › New Team — 저장소 범위(모든 저장소 · 고른 저장소) 와 권한(Read · Write · Admin)</td>
+</tr>
+<tr>
+<td>사람 넣기</td>
+<td>팀 › Add team member</td>
+</tr>
+<tr>
+<td>기본 팀</td>
+<td><code>Owners</code> — 조직의 모든 권한, 지울 수 없다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>조직 저장소는 <code>조직/저장소</code> 로 Clone 한다</li>
+</ul>
+<h2 id="접근-토큰과-ssh-키">접근 토큰과 SSH 키</h2>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>화면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>접근 토큰</td>
+<td>Settings › Applications › Generate New Token — 범위(<code>repository</code> · <code>issue</code> · <code>organization</code> …) 마다 읽기 · 쓰기</td>
+</tr>
+<tr>
+<td>SSH 키</td>
+<td>Settings › SSH / GPG Keys › Add Key</td>
+</tr>
+<tr>
+<td>HTTPS Push</td>
+<td>비밀번호 칸에 접근 토큰을 넣는다 (2단계 인증을 켰으면 꼭 토큰)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="브랜치-보호">브랜치 보호</h2>
+<table>
+<thead>
+<tr>
+<th>설정 (저장소 Settings › Branches › Add New Rule)</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protected Branch Name Pattern</td>
+<td>보호할 브랜치 — <code>main</code> · <code>release/*</code></td>
+</tr>
+<tr>
+<td>Disable Push · Allowlist Restricted Push</td>
+<td>직접 Push 를 막거나 정한 사람 · 팀만</td>
+</tr>
+<tr>
+<td>Required approvals</td>
+<td>PR 을 Merge 하기 전 받아야 할 승인 수</td>
+</tr>
+<tr>
+<td>Enable Status Check</td>
+<td>Actions 등 검사가 통과해야 Merge</td>
+</tr>
+<tr>
+<td>Block merge on rejected reviews</td>
+<td>변경 요청이 있으면 Merge 를 막는다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="이전과-미러">이전과 미러</h2>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th>하는 일</th>
+<th>화면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이전 (Migrate)</td>
+<td>다른 서버의 저장소를 한 번 복사한다 — GitHub · GitLab · Gitea 에서는 이슈 · PR · 릴리스도</td>
+<td><code>+</code> › New Migration</td>
+</tr>
+<tr>
+<td>당겨 오는 미러 (Pull Mirror)</td>
+<td>원본을 주기마다 따라간다 — 읽기 전용</td>
+<td>New Migration 에서 This repository will be a mirror</td>
+</tr>
+<tr>
+<td>밀어 보내는 미러 (Push Mirror)</td>
+<td>이 저장소를 바깥으로 주기 · Push 마다 보낸다</td>
+<td>저장소 Settings › Repository › Mirror Settings</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-sh" data-language="sh"><code class="language-sh">tea repos migrate <span class="token parameter variable">--name</span> hw <span class="token parameter variable">--owner</span> gildong <span class="token punctuation">\</span>
+  --clone-url https://github.com/octocat/Hello-World.git <span class="token punctuation">\</span>
+  <span class="token parameter variable">--service</span> <span class="token function">git</span> <span class="token parameter variable">--mirror</span> --mirror-interval 8h</code></pre>
+<ul>
+<li><code>--service github</code> 로 이슈 · PR 까지 가져오려면 GitHub 토큰(<code>--auth-token</code>) 이 있어야 한다. 코드만이면 <code>--service git</code> 으로 토큰 없이 된다</li>
+<li>미러 주기는 <code>8h</code> · <code>30m</code> 처럼 쓴다. 저장소 Settings 에서 Synchronize Now 로 바로 맞춘다</li>
+<li>밀어 보내는 미러로 GitHub 에 보내려면 비밀번호 칸에 GitHub 토큰을 넣는다</li>
+</ul>
+<h2 id="웹훅">웹훅</h2>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>만들기</td>
+<td>저장소 Settings › Webhooks › Add Webhook — Gitea · Slack · Discord · Telegram · Microsoft Teams …</td>
+</tr>
+<tr>
+<td>이벤트</td>
+<td>Push · Pull Request · Issues · Release … 가운데 고른다</td>
+</tr>
+<tr>
+<td>확인</td>
+<td>웹훅 화면의 Test Push Event 로 보내 보고, Recent Deliveries 에서 요청 · 응답을 본다</td>
+</tr>
+<tr>
+<td>서명</td>
+<td>Secret 을 넣으면 요청 머리의 <code>X-Gitea-Signature</code> 에 HMAC-SHA256 이 들어간다</td>
+</tr>
+</tbody>
+</table>
+<pre class="language-sh" data-language="sh"><code class="language-sh">tea webhooks create <span class="token parameter variable">--repo</span> gildong/hello <span class="token parameter variable">--type</span> gitea <span class="token parameter variable">--events</span> push,pull_request <span class="token punctuation">\</span>
+  <span class="token parameter variable">--secret</span> <span class="token string">"<span class="token variable">$HOOK_SECRET</span>"</span> https://ci.example.com/hook</code></pre>
+<ul>
+<li>내부망 · 같은 서버로 보내려면 <code>app.ini</code> 의 <code>[security] ALLOWED_HOST_LIST</code> 에 <code>private</code> · <code>loopback</code> 이나 그 호스트를 넣는다</li>
+</ul>
+<h2 id="tea">tea</h2>
+<pre class="language-sh" data-language="sh"><code class="language-sh">brew <span class="token function">install</span> tea
+tea login <span class="token function">add</span> <span class="token parameter variable">--name</span> home <span class="token parameter variable">--url</span> http://localhost:3000 <span class="token parameter variable">--token</span> 토큰
+tea login default home</code></pre>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tea repos list</code> · <code>tea repos create --name app --private</code></td>
+<td>저장소 목록 · 만들기</td>
+</tr>
+<tr>
+<td><code>tea clone gildong/hello</code></td>
+<td>Clone</td>
+</tr>
+<tr>
+<td><code>tea issues create -t "제목" -d "본문"</code> · <code>tea issues list --state all</code></td>
+<td>이슈 만들기 · 목록</td>
+</tr>
+<tr>
+<td><code>tea issues close 3</code></td>
+<td>이슈 닫기</td>
+</tr>
+<tr>
+<td><code>tea pulls create --head fix --base main -t "제목" -d "Fixes #3"</code></td>
+<td>PR 만들기 — Merge 되면 <code>Fixes #3</code> 의 이슈가 닫힌다</td>
+</tr>
+<tr>
+<td><code>tea pulls checkout 4</code></td>
+<td>PR 의 브랜치를 꺼낸다</td>
+</tr>
+<tr>
+<td><code>tea pulls approve 4</code> · <code>tea pulls merge --style squash 4</code></td>
+<td>승인 · Merge (<code>merge</code> · <code>rebase</code> · <code>squash</code> · <code>rebase-merge</code>)</td>
+</tr>
+<tr>
+<td><code>tea releases create --tag v1.0.0 -t "1.0.0" -a dist/app.zip</code></td>
+<td>릴리스 · 파일 올리기</td>
+</tr>
+<tr>
+<td><code>tea org create team1</code> · <code>tea org list</code></td>
+<td>조직</td>
+</tr>
+<tr>
+<td><code>tea open</code></td>
+<td>저장소를 브라우저로</td>
+</tr>
+<tr>
+<td><code>tea api repos/{owner}/{repo}</code></td>
+<td>REST API 를 로그인한 채로 — <code>{owner}</code> · <code>{repo}</code> 는 지금 저장소로 바뀐다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>저장소 폴더 안에서 치면 리모트 주소로 로그인 · 저장소를 찾는다. SSH 리모트가 다른 포트(<code>:2222</code>) 를 쓰면 찾지 못하므로 <code>--repo 소유자/저장소</code> 를 붙인다</li>
+<li>이슈와 PR 은 번호를 함께 쓴다 — 이슈 1 다음에 만든 PR 은 2 번이다</li>
+<li><code>tea login add --git-credentials</code> 로 로그인하면 HTTPS 의 <code>git push</code> 도 그 토큰으로 된다</li>
+<li>설정은 <code>~/.config/tea/config.yml</code> 에 남는다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://docs.gitea.com/usage/repo-mirror">Repository Mirror</a> — 당겨 오는 · 밀어 보내는 미러</li>
+<li><a href="https://docs.gitea.com/usage/webhooks">Webhooks</a> — 웹훅 종류 · 서명</li>
+<li><a href="https://gitea.com/gitea/tea/src/branch/main/docs/CLI.md">tea CLI</a> — <code>tea</code> 명령 전부</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/tool/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Gitea/">Gitea</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Gitea/" rel="tag">Gitea</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-20T02:22:19.000Z">2026-12-20</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>

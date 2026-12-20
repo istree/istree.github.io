@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>이미지와 에이전트 | istree</title><link rel="stylesheet" href="/_astro/Default.rmuPYPOg.css"></head><body><a class="skip" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="site-header__inner"><a class="site-title" href="/">istree<span class="site-subtitle">프로그래밍 노트</span></a><nav class="site-nav" aria-label="메뉴"><ul><li><a href="/posts/">기록</a></li><li><a href="/docs/" aria-current="page">정리</a></li><li><a href="/tags/">태그</a></li></ul></nav></div></header><main id="main" class="main main--wide"><div class="with-sidebar"><nav class="sidebar" aria-label="이 쪽과 하위 항목"><p class="sidebar-title"><a class="here" href="/docs/tool/SCM/">프로젝트 관리</a><span class="up"> / <a href="/docs/tool/" title="한 단계 위로">도구</a></span></p><ul><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li class="side-folder"><details name="side-0"><summary><a href="/docs/tool/SCM/Gitea/">Gitea</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Gitea/설치/">설치</a></li><li><a href="/docs/tool/SCM/Gitea/저장소와-사용자/">저장소와 사용자</a></li><li><a href="/docs/tool/SCM/Gitea/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/Gitea/백업과-업그레이드/">백업과 업그레이드</a></li></ul></details></li><li class="side-folder"><details name="side-0" open><summary><a href="/docs/tool/SCM/Jenkins/">Jenkins</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Jenkins/설치/">설치</a></li><li><a href="/docs/tool/SCM/Jenkins/작업/">작업</a></li><li><a href="/docs/tool/SCM/Jenkins/파이프라인/">파이프라인</a></li><li><a href="/docs/tool/SCM/Jenkins/이미지와-에이전트/" aria-current="page">이미지와 에이전트</a></li><li><a href="/docs/tool/SCM/Jenkins/관리/">관리</a></li></ul></details></li></ul></nav><article><h1 class="page-title">이미지와 에이전트</h1><details class="sidebar-m"><summary>목록 · 프로젝트 관리</summary><p class="sidebar-title"><a class="here" href="/docs/tool/SCM/">프로젝트 관리</a></p><ul><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Git/">Git</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Git/설정/">설정</a></li><li><a href="/docs/tool/SCM/Git/기본-명령/">기본 명령</a></li><li><a href="/docs/tool/SCM/Git/브랜치와-Merge/">브랜치와 Merge</a></li><li><a href="/docs/tool/SCM/Git/리모트-저장소/">리모트 저장소</a></li><li><a href="/docs/tool/SCM/Git/히스토리-고치기/">히스토리 고치기</a></li><li><a href="/docs/tool/SCM/Git/서브모듈과-worktree/">서브모듈과 worktree</a></li><li><a href="/docs/tool/SCM/Git/자주-만나는-오류/">자주 만나는 오류</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/GitHub/">GitHub</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/GitHub/인증/">인증</a></li><li><a href="/docs/tool/SCM/GitHub/gh-명령/">gh 명령</a></li><li><a href="/docs/tool/SCM/GitHub/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/GitHub/Pages/">Pages</a></li></ul></details></li><li class="side-folder"><details name="side-m-0"><summary><a href="/docs/tool/SCM/Gitea/">Gitea</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Gitea/설치/">설치</a></li><li><a href="/docs/tool/SCM/Gitea/저장소와-사용자/">저장소와 사용자</a></li><li><a href="/docs/tool/SCM/Gitea/Actions/">Actions</a></li><li><a href="/docs/tool/SCM/Gitea/백업과-업그레이드/">백업과 업그레이드</a></li></ul></details></li><li class="side-folder"><details name="side-m-0" open><summary><a href="/docs/tool/SCM/Jenkins/">Jenkins</a><span class="fold" aria-label="펼치기"></span></summary><ul><li><a href="/docs/tool/SCM/Jenkins/설치/">설치</a></li><li><a href="/docs/tool/SCM/Jenkins/작업/">작업</a></li><li><a href="/docs/tool/SCM/Jenkins/파이프라인/">파이프라인</a></li><li><a href="/docs/tool/SCM/Jenkins/이미지와-에이전트/" aria-current="page">이미지와 에이전트</a></li><li><a href="/docs/tool/SCM/Jenkins/관리/">관리</a></li></ul></details></li></ul></details><div class="content"><p>Jenkins 의 빌드는 노드에서 돈다. 웹 화면과 작업 관리를 맡는 컨트롤러 자신(Built-In Node) 도 노드지만, 빌드 도구 · 부하 · 보안 때문에 빌드는 따로 붙인 에이전트나 빌드마다 띄우는 Docker 컨테이너에 맡기는 편이 낫다. 컨트롤러 이미지는 공식 이미지에 플러그인 목록과 설정(Configuration as Code) 을 넣어 만들고, 빌드에 필요한 도구(node · ruby …) 는 에이전트 이미지나 <code>agent { docker { … } }</code> 의 이미지에 둔다. 에이전트는 라벨로 고르고, 컨트롤러에 WebSocket 으로 붙는 inbound 방식과 컨트롤러가 SSH 로 붙는 방식이 있다.</p>
+<h2 id="컨트롤러-이미지">컨트롤러 이미지</h2>
+<p><code>Dockerfile</code> · <code>plugins.txt</code> · <code>casc.yaml</code> 을 한 폴더에 두고 <code>docker compose build</code> 로 만든다.</p>
+<pre class="language-dockerfile" data-language="dockerfile"><code class="language-dockerfile"><span class="token comment"># Dockerfile</span>
+<span class="token instruction"><span class="token keyword">FROM</span> jenkins/jenkins:2.580.3-lts-jdk21</span>
+<span class="token instruction"><span class="token keyword">COPY</span> <span class="token options"><span class="token property">--chown</span><span class="token punctuation">=</span><span class="token string">jenkins:jenkins</span></span> plugins.txt /usr/share/jenkins/ref/plugins.txt</span>
+<span class="token instruction"><span class="token keyword">RUN</span> jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt</span>
+<span class="token instruction"><span class="token keyword">ENV</span> JAVA_OPTS=-Djenkins.install.runSetupWizard=false</span>
+<span class="token instruction"><span class="token keyword">ENV</span> CASC_JENKINS_CONFIG=/var/jenkins_conf/casc.yaml</span>
+<span class="token instruction"><span class="token keyword">COPY</span> casc.yaml /var/jenkins_conf/casc.yaml</span></code></pre>
+<pre class="language-text" data-language="text"><code class="language-text"># plugins.txt — 한 줄에 하나, 판을 고정하려면 이름:판
+configuration-as-code
+git
+workflow-aggregator
+pipeline-graph-view
+credentials-binding
+timestamper
+ws-cleanup
+build-timeout
+docker-workflow
+json-path-api
+matrix-auth
+mailer</code></pre>
+<pre class="language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># casc.yaml</span>
+<span class="token key atrule">jenkins</span><span class="token punctuation">:</span>
+  <span class="token key atrule">numExecutors</span><span class="token punctuation">:</span> <span class="token number">0</span>
+  <span class="token key atrule">securityRealm</span><span class="token punctuation">:</span>
+    <span class="token key atrule">local</span><span class="token punctuation">:</span>
+      <span class="token key atrule">allowsSignup</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>
+      <span class="token key atrule">users</span><span class="token punctuation">:</span>
+        <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> admin
+          <span class="token key atrule">password</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span>ADMIN_PASSWORD<span class="token punctuation">}</span>
+  <span class="token key atrule">authorizationStrategy</span><span class="token punctuation">:</span>
+    <span class="token key atrule">loggedInUsersCanDoAnything</span><span class="token punctuation">:</span>
+      <span class="token key atrule">allowAnonymousRead</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>
+<span class="token key atrule">unclassified</span><span class="token punctuation">:</span>
+  <span class="token key atrule">location</span><span class="token punctuation">:</span>
+    <span class="token key atrule">url</span><span class="token punctuation">:</span> http<span class="token punctuation">:</span>//localhost<span class="token punctuation">:</span>8080/
+<span class="token key atrule">credentials</span><span class="token punctuation">:</span>
+  <span class="token key atrule">system</span><span class="token punctuation">:</span>
+    <span class="token key atrule">domainCredentials</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token key atrule">credentials</span><span class="token punctuation">:</span>
+          <span class="token punctuation">-</span> <span class="token key atrule">usernamePassword</span><span class="token punctuation">:</span>
+              <span class="token key atrule">scope</span><span class="token punctuation">:</span> GLOBAL
+              <span class="token key atrule">id</span><span class="token punctuation">:</span> gitea
+              <span class="token key atrule">username</span><span class="token punctuation">:</span> gildong
+              <span class="token key atrule">password</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span>GITEA_TOKEN<span class="token punctuation">}</span></code></pre>
+<pre class="language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># compose.yaml 의 jenkins 서비스</span>
+    <span class="token key atrule">environment</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> ADMIN_PASSWORD=$<span class="token punctuation">{</span>ADMIN_PASSWORD<span class="token punctuation">}</span>
+      <span class="token punctuation">-</span> GITEA_TOKEN=$<span class="token punctuation">{</span>GITEA_TOKEN<span class="token punctuation">}</span></code></pre>
+<ul>
+<li><code>jenkins-plugin-cli</code> 는 적은 플러그인과 그 의존 플러그인을 받아 이미지에 넣는다</li>
+<li><code>runSetupWizard=false</code> 로 설치 마법사를 건너뛰고, 관리자 · 권한 · 자격 증명은 <code>casc.yaml</code> 이 만든다</li>
+<li><code>${ADMIN_PASSWORD}</code> 처럼 적으면 컨테이너의 환경 변수에서 읽는다. 비밀 값은 <code>.env</code> 에 두고 이미지에 넣지 않는다</li>
+<li><code>numExecutors: 0</code> 은 컨트롤러에서 빌드를 돌리지 않게 한다. 에이전트가 없으면 2 로 둔다</li>
+</ul>
+<h2 id="빌드-도구를-넣은-이미지">빌드 도구를 넣은 이미지</h2>
+<p>컨트롤러에서 바로 빌드해야 하면 도구를 이미지에 넣고 <code>USER jenkins</code> 로 돌아온다.</p>
+<pre class="language-dockerfile" data-language="dockerfile"><code class="language-dockerfile"><span class="token instruction"><span class="token keyword">FROM</span> jenkins/jenkins:2.580.3-lts-jdk21</span>
+<span class="token instruction"><span class="token keyword">USER</span> root</span>
+<span class="token instruction"><span class="token keyword">COPY</span> <span class="token options"><span class="token property">--from</span><span class="token punctuation">=</span><span class="token string">node:24-bookworm-slim</span></span> /usr/local/bin/node /usr/local/bin/node</span>
+<span class="token instruction"><span class="token keyword">COPY</span> <span class="token options"><span class="token property">--from</span><span class="token punctuation">=</span><span class="token string">node:24-bookworm-slim</span></span> /usr/local/lib/node_modules /usr/local/lib/node_modules</span>
+<span class="token instruction"><span class="token keyword">RUN</span> ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm &amp;&amp; <span class="token operator">\</span>
+    ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx &amp;&amp; <span class="token operator">\</span>
+    apt-get update &amp;&amp; apt-get install -y --no-install-recommends ruby-full build-essential &amp;&amp; <span class="token operator">\</span>
+    gem install --no-document bundler jekyll &amp;&amp; <span class="token operator">\</span>
+    apt-get clean &amp;&amp; rm -rf /var/lib/apt/lists/*</span>
+<span class="token instruction"><span class="token keyword">ENV</span> TZ=Asia/Seoul</span>
+<span class="token instruction"><span class="token keyword">USER</span> jenkins</span></code></pre>
+<ul>
+<li><code>USER root</code> 인 채로 두면 Jenkins 와 모든 빌드가 root 로 돈다. 설치가 끝나면 <code>USER jenkins</code> 로 돌아온다</li>
+<li>nvm · rbenv 는 셸을 띄울 때 경로를 잡는 도구라 Jenkins 의 셸 단계에서 그대로 잡히지 않는다. <code>ENV PATH=…/v16.19.0/bin</code> 처럼 판을 박으면 판을 올릴 때 깨진다. <code>COPY --from</code> 이나 배포판 패키지로 넣는다</li>
+<li><code>TZ</code> 로 빌드 로그 · <code>date</code> 의 시간대를 맞춘다</li>
+<li>도구 판이 작업마다 다르면 아래의 Docker 에이전트가 낫다</li>
+</ul>
+<h2 id="노드">노드</h2>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>화면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>노드 목록</td>
+<td>Manage Jenkins › Nodes</td>
+</tr>
+<tr>
+<td>컨트롤러에서 빌드 끄기</td>
+<td>Nodes › Built-In Node › Configure › Number of executors 를 0</td>
+</tr>
+<tr>
+<td>에이전트 더하기</td>
+<td>Nodes › New node › 이름 · Permanent Agent</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>에이전트 항목</th>
+<th>넣을 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of executors</td>
+<td>동시에 돌릴 빌드 수</td>
+</tr>
+<tr>
+<td>Remote root directory</td>
+<td>에이전트의 작업 폴더 — <code>/home/jenkins/agent</code></td>
+</tr>
+<tr>
+<td>Labels</td>
+<td><code>linux node</code> — 띄어 써서 여럿</td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>Only build jobs with label expressions matching this node — 라벨로 고른 작업만</td>
+</tr>
+<tr>
+<td>Launch method</td>
+<td>Launch agent by connecting it to the controller · Use WebSocket</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Keep this agent online as much as possible</td>
+</tr>
+</tbody>
+</table>
+<h2 id="inbound-에이전트-docker">inbound 에이전트 (Docker)</h2>
+<p>노드를 만들면 그 노드 화면에 붙는 명령과 비밀 값(<code>-secret</code>) 이 나온다.</p>
+<pre class="language-sh" data-language="sh"><code class="language-sh"><span class="token function">docker</span> run <span class="token parameter variable">-d</span> <span class="token parameter variable">--name</span> agent1 <span class="token parameter variable">--init</span> <span class="token parameter variable">--network</span> jenkins_default <span class="token punctuation">\</span>
+  jenkins/inbound-agent:latest-jdk21 <span class="token punctuation">\</span>
+  <span class="token parameter variable">-url</span> http://jenkins:8080 <span class="token parameter variable">-secret</span> 비밀값 <span class="token parameter variable">-name</span> agent1 <span class="token parameter variable">-webSocket</span> <span class="token parameter variable">-workDir</span> /home/jenkins/agent
+<span class="token function">docker</span> logs agent1        <span class="token comment"># "INFO: Connected" 가 나오면 붙은 것</span></code></pre>
+<ul>
+<li><code>-webSocket</code> 이면 8080 포트로만 붙고 50000 포트가 필요 없다</li>
+<li><code>-url</code> 은 에이전트에서 열리는 Jenkins 주소다. 같은 Compose 네트워크면 서비스 이름, 다른 컴퓨터면 Jenkins 서버의 주소를 쓴다</li>
+<li>에이전트 이미지에 빌드 도구를 넣으려면 <code>FROM jenkins/inbound-agent:latest-jdk21</code> 으로 이미지를 만든다</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th>붙는 쪽</th>
+<th>쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inbound (WebSocket · TCP 50000)</td>
+<td>에이전트가 컨트롤러로</td>
+<td>방화벽 안쪽 · 컨테이너 · 윈도우</td>
+</tr>
+<tr>
+<td>SSH (Launch agents via SSH)</td>
+<td>컨트롤러가 에이전트로</td>
+<td>SSH 가 열린 리눅스 · 맥 서버 — 에이전트에 Java 가 있어야 한다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="라벨로-고르기">라벨로 고르기</h2>
+<pre class="language-groovy" data-language="groovy"><code class="language-groovy">pipeline <span class="token punctuation">{</span>
+    agent <span class="token punctuation">{</span> label <span class="token string">'linux'</span> <span class="token punctuation">}</span>
+    stages <span class="token punctuation">{</span>
+        <span class="token function">stage</span><span class="token punctuation">(</span><span class="token string">'Build'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            steps <span class="token punctuation">{</span>
+                sh <span class="token string">'echo $NODE_NAME'</span>      <span class="token comment">// agent1</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<ul>
+<li>Freestyle 작업은 General › Restrict where this project can be run 에 라벨 식을 넣는다</li>
+<li>라벨 식은 <code>linux &amp;&amp; node</code> · <code>mac || linux</code> · <code>!windows</code> 처럼 쓴다</li>
+</ul>
+<h2 id="docker-에이전트">Docker 에이전트</h2>
+<pre class="language-groovy" data-language="groovy"><code class="language-groovy">pipeline <span class="token punctuation">{</span>
+    agent none
+    stages <span class="token punctuation">{</span>
+        <span class="token function">stage</span><span class="token punctuation">(</span><span class="token string">'Front'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            agent <span class="token punctuation">{</span> docker <span class="token punctuation">{</span> image <span class="token string">'node:24-bookworm'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+            steps <span class="token punctuation">{</span> sh <span class="token string">'npm ci &amp;&amp; npm run build'</span> <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        <span class="token function">stage</span><span class="token punctuation">(</span><span class="token string">'Site'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            agent <span class="token punctuation">{</span> docker <span class="token punctuation">{</span> image <span class="token string">'ruby:3.4'</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+            steps <span class="token punctuation">{</span> sh <span class="token string">'bundle install &amp;&amp; bundle exec jekyll build'</span> <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<ul>
+<li>단계마다 그 이미지의 컨테이너를 띄우고, 작업 공간을 같은 경로로 붙인 채 <code>sh</code> 를 그 안에서 돌린다. 끝나면 컨테이너를 지운다</li>
+<li>Jenkins 에 Docker CLI 와 Docker Pipeline 플러그인(<code>docker-workflow</code>) 이 있고, Docker 데몬에 붙을 수 있어야 한다</li>
+<li><code>agent { dockerfile true }</code> 는 저장소의 <code>Dockerfile</code> 로 이미지를 만들어 그 안에서 돌린다</li>
+</ul>
+<h2 id="참고">참고</h2>
+<ul>
+<li><a href="https://www.jenkins.io/doc/book/using/using-agents/">Using agents</a> — 노드 · 에이전트 붙이기</li>
+<li><a href="https://www.jenkins.io/doc/book/pipeline/docker/">Using Docker with Pipeline</a> — Docker 에이전트</li>
+<li><a href="https://github.com/jenkinsci/docker">jenkinsci/docker</a> — 이미지 만들기 · 플러그인 넣기</li>
+<li><a href="https://plugins.jenkins.io/configuration-as-code/">Configuration as Code</a> — <code>casc.yaml</code> 형식 · 예</li>
+</ul>
+</div><footer class="page-meta"><nav class="breadcrumb" aria-label="위치"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"></path></svg> <strong>위치</strong><ol><li><a href="/docs/">정리</a></li><li><a href="/docs/tool/">도구</a></li><li><a href="/docs/tool/SCM/">프로젝트 관리</a></li><li><a href="/docs/tool/SCM/Jenkins/">Jenkins</a></li></ol></nav><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6.6l6.7 6.7a1 1 0 0 1 0 1.4l-5.2 5.2a1 1 0 0 1-1.4 0L2 8.6V2zm3 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg> <strong>태그</strong><a class="chip" href="/tags/정리/" rel="tag">정리</a><a class="chip" href="/tags/Jenkins/" rel="tag">Jenkins</a></p><p><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h1.5v1.5h5V1H12v1.5h1.5A1.5 1.5 0 0 1 15 4v9.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5V4a1.5 1.5 0 0 1 1.5-1.5H4V1zM2.5 6v7.5h11V6h-11z"></path></svg> <strong>업데이트</strong> <time datetime="2026-12-20T02:22:19.000Z">2026-12-20</time></p></footer></article></div></main><footer class="site-footer"><div class="site-footer__inner"><p>&copy; istree</p><ul><li><a href="https://github.com/istree" rel="nofollow noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg> GitHub</a></li></ul></div></footer><!-- 원고의 ```mermaid 코드 블록을 그림으로 바꾼다. 블록이 있는 쪽에서만 mermaid 를 불러온다 --><script type="module">
+      const blocks = document.querySelectorAll("pre > code.language-mermaid");
+      if (blocks.length) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          themeVariables: {
+            primaryColor: "#f4f5f6", primaryBorderColor: "#7a8288", primaryTextColor: "#3d4144",
+            lineColor: "#2f7d95", secondaryColor: "#e3f0f3", tertiaryColor: "#ffffff", fontSize: "14px",
+          },
+        });
+        for (const code of blocks) {
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = code.textContent;
+          code.parentElement.replaceWith(div);
+        }
+        await mermaid.run({ querySelector: ".mermaid" });
+      }
+    </script></body></html>
